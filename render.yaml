@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: norix-status-api
+    runtime: python
+    plan: starter
+    buildCommand: pip install -r requirements.txt
+    startCommand: python main.py
+    healthCheckPath: /health
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.14.0"
+      - key: ADMIN_GAME_UID
+        sync: false
+      - key: STATUS_API_KEY
+        sync: false
+      - key: ACCOUNTS_JSON
+        sync: false

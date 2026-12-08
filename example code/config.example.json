@@ -1,0 +1,5 @@
+{
+  "bot_uid": "YOUR_BOT_UID_HERE",
+  "bot_password": "YOUR_BOT_PASSWORD_HERE",
+  "admin_password": "YOUR_SECURE_ADMIN_PASSWORD_HERE"
+}

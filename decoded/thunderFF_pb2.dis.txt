@@ -1,0 +1,566 @@
+Decoded report for: thunderFF_pb2.py
+Python marshal code object: <module>
+
+Module names:
+  __doc__
+  google.protobuf
+  descriptor
+  _descriptor
+  descriptor_pool
+  _descriptor_pool
+  runtime_version
+  _runtime_version
+  symbol_database
+  _symbol_database
+  google.protobuf.internal
+  builder
+  _builder
+  ValidateProtobufRuntimeVersion
+  Domain
+  PUBLIC
+  Exception
+  Default
+  _sym_db
+  AddSerializedFile
+  DESCRIPTOR
+  globals
+  _globals
+  BuildMessageAndEnumDescriptors
+  BuildTopDescriptorsAndMessages
+  _USE_C_DESCRIPTORS
+  _loaded_options
+  _serialized_start
+  _serialized_end
+
+================================================================================
+Code object: <module>
+Arguments: ()
+Local variables: 
+Global/name references: __doc__, google.protobuf, descriptor, _descriptor, descriptor_pool, _descriptor_pool, runtime_version, _runtime_version, symbol_database, _symbol_database, google.protobuf.internal, builder, _builder, ValidateProtobufRuntimeVersion, Domain, PUBLIC, Exception, Default, _sym_db, AddSerializedFile, DESCRIPTOR, globals, _globals, BuildMessageAndEnumDescriptors, BuildTopDescriptorsAndMessages, _USE_C_DESCRIPTORS, _loaded_options, _serialized_start, _serialized_end
+
+Constants:
+  'Generated protocol buffer code — BRYAN CODER Edition.'
+  ('descriptor',)
+  ('descriptor_pool',)
+  ('runtime_version',)
+  ('symbol_database',)
+  ('builder',)
+  ''
+  'thunderFF.proto'
+  b'\n\x0fthunderFF.proto"\x87\x0b\n\rMajorLoginReq\x12\x12\n\nevent_time\x18\x03 \x01(\t\x12\x11\n\tgame_name\x18\x04 \x01(\t\x12\x13\n\x0bplatform_id\x18\x05 \x01(\x05\x12\x16\n\x0eclient_version\x18\x07 \x01(\t\x12\x17\n\x0fsystem_software\x18\x08 \x01(\t\x12\x17\n\x0fsystem_hardware\x18\t \x01(\t\x12\x18\n\x10telecom_operator\x18\n \x01(\t\x12\x14\n\x0cnetwork_type\x18\x0b \x01(\t\x12\x14\n\x0cscreen_width\x18\x0c \x01(\r\x12\x15\n\rscreen_height\x18\r \x01(\r\x12\x12\n\nscreen_dpi\x18\x0e \x01(\t\x12\x19\n\x11processor_details\x18\x0f \x01(\t\x12\x0e\n\x06memory\x18\x10 \x01(\r\x12\x14\n\x0cgpu_renderer\x18\x11 \x01(\t\x12\x13\n\x0bgpu_version\x18\x12 \x01(\t\x12\x18\n\x10unique_device_id\x18\x13 \x01(\t\x12\x11\n\tclient_ip\x18\x14 \x01(\t\x12\x10\n\x08language\x18\x15 \x01(\t\x12\x0f\n\x07open_id\x18\x16 \x01(\t\x12\x14\n\x0copen_id_type\x18\x17 \x01(\t\x12\x13\n\x0bdevice_type\x18\x18 \x01(\t\x121\n\x10memory_available\x18\x19 \x01(\x0b2\x17.MajorLoginGameSecurity\x12\x14\n\x0caccess_token\x18\x1d \x01(\t\x12\x17\n\x0fplatform_sdk_id\x18\x1e \x01(\x05\x12\x1a\n\x12network_operator_a\x18) \x01(\t\x12\x16\n\x0enetwork_type_a\x18* \x01(\t\x12\x1c\n\x14client_using_version\x189 \x01(\t\x12\x1e\n\x16external_storage_total\x18< \x01(\x05\x12"\n\x1aexternal_storage_available\x18= \x01(\x05\x12\x1e\n\x16internal_storage_total\x18> \x01(\x05\x12"\n\x1ainternal_storage_available\x18? \x01(\x05\x12#\n\x1bgame_disk_storage_available\x18@ \x01(\x05\x12\x1f\n\x17game_disk_storage_total\x18A \x01(\x05\x12%\n\x1dexternal_sdcard_avail_storage\x18B \x01(\x05\x12%\n\x1dexternal_sdcard_total_storage\x18C \x01(\x05\x12\x10\n\x08login_by\x18I \x01(\x05\x12\x14\n\x0clibrary_path\x18J \x01(\t\x12\x12\n\nreg_avatar\x18L \x01(\x05\x12\x15\n\rlibrary_token\x18M \x01(\t\x12\x14\n\x0cchannel_type\x18N \x01(\x05\x12\x10\n\x08cpu_type\x18O \x01(\x05\x12\x18\n\x10cpu_architecture\x18Q \x01(\t\x12\x1b\n\x13client_version_code\x18S \x01(\t\x12\x14\n\x0cgraphics_api\x18V \x01(\t\x12\x1d\n\x15supported_astc_bitset\x18W \x01(\r\x12\x1a\n\x12login_open_id_type\x18X \x01(\x05\x12\x18\n\x10analytics_detail\x18Y \x01(\x0c\x12\x14\n\x0cloading_time\x18\\ \x01(\r\x12\x17\n\x0frelease_channel\x18] \x01(\t\x12\x12\n\nextra_info\x18^ \x01(\t\x12 \n\x18android_engine_init_flag\x18_ \x01(\r\x12\x0f\n\x07if_push\x18a \x01(\x05\x12\x0e\n\x06is_vpn\x18b \x01(\x05\x12\x1c\n\x14origin_platform_type\x18c \x01(\t\x12\x1d\n\x15primary_platform_type\x18d \x01(\t"?\n\x16MajorLoginGameSecurity\x12\x0f\n\x07version\x18\x06 \x01(\x05\x12\x14\n\x0chidden_value\x18\x08 \x01(\x04"\x82\x01\n\rMajorLoginRes\x12\x12\n\naccount_id\x18\x01 \x01(\x04\x12\x0e\n\x06region\x18\x02 \x01(\t\x12\r\n\x05token\x18\x08 \x01(\t\x12\x0b\n\x03url\x18\n \x01(\t\x12\x13\n\x0bserver_time\x18\x15 \x01(\x04\x12\x0e\n\x06aes_ak\x18\x16 \x01(\x0c\x12\x0c\n\x04iv_i\x18\x17 \x01(\x0c"Z\n\x0fGetLoginDataRes\x12\x10\n\x08nickname\x18\x04 \x01(\t\x12\x18\n\x10functional_addrs\x18\x0e \x01(\t\x12\x1b\n\x13informational_addrs\x18  \x01(\t"\xe0\x01\n\nStartMatch\x12!\n\x04main\x18\x02 \x01(\x0b2\x13.StartMatch.nested1\x1a\xae\x01\n\x07nested1\x120\n\x0bregion_list\x18\x07 \x03(\x0b2\x1b.StartMatch.nested1.nested2\x123\n\x0eclient_version\x18\x0c \x01(\x0b2\x1b.StartMatch.nested1.nested3\x1a\x19\n\x07nested2\x12\x0e\n\x06region\x18\x03 \x01(\t\x1a!\n\x07nested3\x12\x16\n\x0eremote_version\x18\x08 \x01(\tb\x06proto3'
+  'thunderFF_pb2'
+  None
+  '_MAJORLOGINREQ'
+  1435
+  1437
+  '_MAJORLOGINGAMESECURITY'
+  1500
+  1503
+  '_MAJORLOGINRES'
+  1633
+  1635
+  '_GETLOGINDATARES'
+  1725
+  1728
+  '_STARTMATCH'
+  1952
+  1778
+  '_STARTMATCH_NESTED1'
+  1892
+  '_STARTMATCH_NESTED1_NESTED2'
+  1917
+  1919
+  '_STARTMATCH_NESTED1_NESTED3'
+
+Disassembly:
+
+   0           RESUME                   0
+
+  24           LOAD_CONST               0 ('Generated protocol buffer code — BRYAN CODER Edition.')
+               STORE_NAME               0 (__doc__)
+
+  27           LOAD_SMALL_INT           0
+               LOAD_CONST               1 (('descriptor',))
+               IMPORT_NAME              1 (google.protobuf)
+               IMPORT_FROM              2 (descriptor)
+               STORE_NAME               3 (_descriptor)
+               POP_TOP
+
+  28           LOAD_SMALL_INT           0
+               LOAD_CONST               2 (('descriptor_pool',))
+               IMPORT_NAME              1 (google.protobuf)
+               IMPORT_FROM              4 (descriptor_pool)
+               STORE_NAME               5 (_descriptor_pool)
+               POP_TOP
+
+  29           LOAD_SMALL_INT           0
+               LOAD_CONST               3 (('runtime_version',))
+               IMPORT_NAME              1 (google.protobuf)
+               IMPORT_FROM              6 (runtime_version)
+               STORE_NAME               7 (_runtime_version)
+               POP_TOP
+
+  30           LOAD_SMALL_INT           0
+               LOAD_CONST               4 (('symbol_database',))
+               IMPORT_NAME              1 (google.protobuf)
+               IMPORT_FROM              8 (symbol_database)
+               STORE_NAME               9 (_symbol_database)
+               POP_TOP
+
+  31           LOAD_SMALL_INT           0
+               LOAD_CONST               5 (('builder',))
+               IMPORT_NAME             10 (google.protobuf.internal)
+               IMPORT_FROM             11 (builder)
+               STORE_NAME              12 (_builder)
+               POP_TOP
+
+  38           NOP
+
+  39   L1:     LOAD_NAME                7 (_runtime_version)
+               LOAD_ATTR               26 (ValidateProtobufRuntimeVersion)
+               CACHE                    0 (counter: 0)
+               CACHE                    0 (version: 0)
+               CACHE                    0
+               CACHE                    0 (keys_version: 0)
+               CACHE                    0
+               CACHE                    0 (descr: 0)
+               CACHE                    0
+               CACHE                    0
+               CACHE                    0
+               PUSH_NULL
+
+  40           LOAD_NAME                7 (_runtime_version)
+               LOAD_ATTR               28 (Domain)
+               CACHE                    0 (counter: 0)
+               CACHE                    0 (version: 0)
+               CACHE                    0
+               CACHE                    0 (keys_version: 0)
+               CACHE                    0
+               CACHE                    0 (descr: 0)
+               CACHE                    0
+               CACHE                    0
+               CACHE                    0
+               LOAD_ATTR               30 (PUBLIC)
+               CACHE                    0 (counter: 0)
+               CACHE                    0 (version: 0)
+               CACHE                    0
+               CACHE                    0 (keys_version: 0)
+               CACHE                    0
+               CACHE                    0 (descr: 0)
+               CACHE                    0
+               CACHE                    0
+               CACHE                    0
+
+  41           LOAD_SMALL_INT           7
+
+  42           LOAD_SMALL_INT          35
+
+  43           LOAD_SMALL_INT           1
+
+  44           LOAD_CONST               6 ('')
+
+  45           LOAD_CONST               7 ('thunderFF.proto')
+
+  39           CALL                     6
+               CACHE                    0 (counter: 0)
+               CACHE                    0 (func_version: 0)
+               CACHE                    0
+               POP_TOP
+
+  57   L2:     LOAD_NAME                9 (_symbol_database)
+               LOAD_ATTR               34 (Default)
+               CACHE                    0 (counter: 0)
+               CACHE                    0 (version: 0)
+               CACHE                    0
+               CACHE                    0 (keys_version: 0)
+               CACHE                    0
+               CACHE                    0 (descr: 0)
+               CACHE                    0
+               CACHE                    0
+               CACHE                    0
+               PUSH_NULL
+               CALL                     0
+               CACHE                    0 (counter: 0)
+               CACHE                    0 (func_version: 0)
+               CACHE                    0
+               STORE_NAME              18 (_sym_db)
+
+  97           LOAD_NAME                5 (_descriptor_pool)
+               LOAD_ATTR               34 (Default)
+               CACHE                    0 (counter: 0)
+               CACHE                    0 (version: 0)
+               CACHE                    0
+               CACHE                    0 (keys_version: 0)
+               CACHE                    0
+               CACHE                    0 (descr: 0)
+               CACHE                    0
+               CACHE                    0
+               CACHE                    0
+               PUSH_NULL
+               CALL                     0
+               CACHE                    0 (counter: 0)
+               CACHE                    0 (func_version: 0)
+               CACHE                    0
+               LOAD_ATTR               39 (AddSerializedFile + NULL|self)
+               CACHE                    0 (counter: 0)
+               CACHE                    0 (version: 0)
+               CACHE                    0
+               CACHE                    0 (keys_version: 0)
+               CACHE                    0
+               CACHE                    0 (descr: 0)
+               CACHE                    0
+               CACHE                    0
+               CACHE                    0
+
+  98           LOAD_CONST               8 (b'\n\x0fthunderFF.proto"\x87\x0b\n\rMajorLoginReq\x12\x12\n\nevent_time\x18\x03 \x01(\t\x12\x11\n\tgame_name\x18\x04 \x01(\t\x12\x13\n\x0bplatform_id\x18\x05 \x01(\x05\x12\x16\n\x0eclient_version\x18\x07 \x01(\t\x12\x17\n\x0fsystem_software\x18\x08 \x01(\t\x12\x17\n\x0fsystem_hardware\x18\t \x01(\t\x12\x18\n\x10telecom_operator\x18\n \x01(\t\x12\x14\n\x0cnetwork_type\x18\x0b \x01(\t\x12\x14\n\x0cscreen_width\x18\x0c \x01(\r\x12\x15\n\rscreen_height\x18\r \x01(\r\x12\x12\n\nscreen_dpi\x18\x0e \x01(\t\x12\x19\n\x11processor_details\x18\x0f \x01(\t\x12\x0e\n\x06memory\x18\x10 \x01(\r\x12\x14\n\x0cgpu_renderer\x18\x11 \x01(\t\x12\x13\n\x0bgpu_version\x18\x12 \x01(\t\x12\x18\n\x10unique_device_id\x18\x13 \x01(\t\x12\x11\n\tclient_ip\x18\x14 \x01(\t\x12\x10\n\x08language\x18\x15 \x01(\t\x12\x0f\n\x07open_id\x18\x16 \x01(\t\x12\x14\n\x0copen_id_type\x18\x17 \x01(\t\x12\x13\n\x0bdevice_type\x18\x18 \x01(\t\x121\n\x10memory_available\x18\x19 \x01(\x0b2\x17.MajorLoginGameSecurity\x12\x14\n\x0caccess_token\x18\x1d \x01(\t\x12\x17\n\x0fplatform_sdk_id\x18\x1e \x01(\x05\x12\x1a\n\x12network_operator_a\x18) \x01(\t\x12\x16\n\x0enetwork_type_a\x18* \x01(\t\x12\x1c\n\x14client_using_version\x189 \x01(\t\x12\x1e\n\x16external_storage_total\x18< \x01(\x05\x12"\n\x1aexternal_storage_available\x18= \x01(\x05\x12\x1e\n\x16internal_storage_total\x18> \x01(\x05\x12"\n\x1ainternal_storage_available\x18? \x01(\x05\x12#\n\x1bgame_disk_storage_available\x18@ \x01(\x05\x12\x1f\n\x17game_disk_storage_total\x18A \x01(\x05\x12%\n\x1dexternal_sdcard_avail_storage\x18B \x01(\x05\x12%\n\x1dexternal_sdcard_total_storage\x18C \x01(\x05\x12\x10\n\x08login_by\x18I \x01(\x05\x12\x14\n\x0clibrary_path\x18J \x01(\t\x12\x12\n\nreg_avatar\x18L \x01(\x05\x12\x15\n\rlibrary_token\x18M \x01(\t\x12\x14\n\x0cchannel_type\x18N \x01(\x05\x12\x10\n\x08cpu_type\x18O \x01(\x05\x12\x18\n\x10cpu_architecture\x18Q \x01(\t\x12\x1b\n\x13client_version_code\x18S \x01(\t\x12\x14\n\x0cgraphics_api\x18V \x01(\t\x12\x1d\n\x15supported_astc_bitset\x18W \x01(\r\x12\x1a\n\x12login_open_id_type\x18X \x01(\x05\x12\x18\n\x10analytics_detail\x18Y \x01(\x0c\x12\x14\n\x0cloading_time\x18\\ \x01(\r\x12\x17\n\x0frelease_channel\x18] \x01(\t\x12\x12\n\nextra_info\x18^ \x01(\t\x12 \n\x18android_engine_init_flag\x18_ \x01(\r\x12\x0f\n\x07if_push\x18a \x01(\x05\x12\x0e\n\x06is_vpn\x18b \x01(\x05\x12\x1c\n\x14origin_platform_type\x18c \x01(\t\x12\x1d\n\x15primary_platform_type\x18d \x01(\t"?\n\x16MajorLoginGameSecurity\x12\x0f\n\x07version\x18\x06 \x01(\x05\x12\x14\n\x0chidden_value\x18\x08 \x01(\x04"\x82\x01\n\rMajorLoginRes\x12\x12\n\naccount_id\x18\x01 \x01(\x04\x12\x0e\n\x06region\x18\x02 \x01(\t\x12\r\n\x05token\x18\x08 \x01(\t\x12\x0b\n\x03url\x18\n \x01(\t\x12\x13\n\x0bserver_time\x18\x15 \x01(\x04\x12\x0e\n\x06aes_ak\x18\x16 \x01(\x0c\x12\x0c\n\x04iv_i\x18\x17 \x01(\x0c"Z\n\x0fGetLoginDataRes\x12\x10\n\x08nickname\x18\x04 \x01(\t\x12\x18\n\x10functional_addrs\x18\x0e \x01(\t\x12\x1b\n\x13informational_addrs\x18  \x01(\t"\xe0\x01\n\nStartMatch\x12!\n\x04main\x18\x02 \x01(\x0b2\x13.StartMatch.nested1\x1a\xae\x01\n\x07nested1\x120\n\x0bregion_list\x18\x07 \x03(\x0b2\x1b.StartMatch.nested1.nested2\x123\n\x0eclient_version\x18\x0c \x01(\x0b2\x1b.StartMatch.nested1.nested3\x1a\x19\n\x07nested2\x12\x0e\n\x06region\x18\x03 \x01(\t\x1a!\n\x07nested3\x12\x16\n\x0eremote_version\x18\x08 \x01(\tb\x06proto3')
+
+  97           CALL                     1
+               CACHE                    0 (counter: 0)
+               CACHE                    0 (func_version: 0)
+               CACHE                    0
+               STORE_NAME              20 (DESCRIPTOR)
+
+ 106           LOAD_NAME               21 (globals)
+               PUSH_NULL
+               CALL                     0
+               CACHE                    0 (counter: 0)
+               CACHE                    0 (func_version: 0)
+               CACHE                    0
+               STORE_NAME              22 (_globals)
+
+ 107           LOAD_NAME               12 (_builder)
+               LOAD_ATTR               46 (BuildMessageAndEnumDescriptors)
+               CACHE                    0 (counter: 0)
+               CACHE                    0 (version: 0)
+               CACHE                    0
+               CACHE                    0 (keys_version: 0)
+               CACHE                    0
+               CACHE                    0 (descr: 0)
+               CACHE                    0
+               CACHE                    0
+               CACHE                    0
+               PUSH_NULL
+               LOAD_NAME               20 (DESCRIPTOR)
+               LOAD_NAME               22 (_globals)
+               CALL                     2
+               CACHE                    0 (counter: 0)
+               CACHE                    0 (func_version: 0)
+               CACHE                    0
+               POP_TOP
+
+ 108           LOAD_NAME               12 (_builder)
+               LOAD_ATTR               48 (BuildTopDescriptorsAndMessages)
+               CACHE                    0 (counter: 0)
+               CACHE                    0 (version: 0)
+               CACHE                    0
+               CACHE                    0 (keys_version: 0)
+               CACHE                    0
+               CACHE                    0 (descr: 0)
+               CACHE                    0
+               CACHE                    0
+               CACHE                    0
+               PUSH_NULL
+               LOAD_NAME               20 (DESCRIPTOR)
+               LOAD_CONST               9 ('thunderFF_pb2')
+               LOAD_NAME               22 (_globals)
+               CALL                     3
+               CACHE                    0 (counter: 0)
+               CACHE                    0 (func_version: 0)
+               CACHE                    0
+               POP_TOP
+
+ 115           LOAD_NAME                3 (_descriptor)
+               LOAD_ATTR               50 (_USE_C_DESCRIPTORS)
+               CACHE                    0 (counter: 0)
+               CACHE                    0 (version: 0)
+               CACHE                    0
+               CACHE                    0 (keys_version: 0)
+               CACHE                    0
+               CACHE                    0 (descr: 0)
+               CACHE                    0
+               CACHE                    0
+               CACHE                    0
+               TO_BOOL
+               CACHE                    0 (counter: 0)
+               CACHE                    0 (version: 0)
+               CACHE                    0
+               POP_JUMP_IF_TRUE       234 (to L3)
+               CACHE                    0 (counter: 0)
+               NOT_TAKEN
+
+ 116           LOAD_CONST              10 (None)
+               LOAD_NAME               20 (DESCRIPTOR)
+               STORE_ATTR              26 (_loaded_options)
+               CACHE                    0 (counter: 0)
+               CACHE                    0 (version: 0)
+               CACHE                    0
+               CACHE                    0 (index: 0)
+
+ 119           LOAD_SMALL_INT          20
+               LOAD_NAME               22 (_globals)
+               LOAD_CONST              11 ('_MAJORLOGINREQ')
+               BINARY_OP               26 ([])
+               CACHE                    0 (counter: 0)
+               CACHE                    0 (descr: 0)
+               CACHE                    0
+               CACHE                    0
+               CACHE                    0
+               STORE_ATTR              27 (_serialized_start)
+               CACHE                    0 (counter: 0)
+               CACHE                    0 (version: 0)
+               CACHE                    0
+               CACHE                    0 (index: 0)
+
+ 120           LOAD_CONST              12 (1435)
+               LOAD_NAME               22 (_globals)
+               LOAD_CONST              11 ('_MAJORLOGINREQ')
+               BINARY_OP               26 ([])
+               CACHE                    0 (counter: 0)
+               CACHE                    0 (descr: 0)
+               CACHE                    0
+               CACHE                    0
+               CACHE                    0
+               STORE_ATTR              28 (_serialized_end)
+               CACHE                    0 (counter: 0)
+               CACHE                    0 (version: 0)
+               CACHE                    0
+               CACHE                    0 (index: 0)
+
+ 121           LOAD_CONST              13 (1437)
+               LOAD_NAME               22 (_globals)
+               LOAD_CONST              14 ('_MAJORLOGINGAMESECURITY')
+               BINARY_OP               26 ([])
+               CACHE                    0 (counter: 0)
+               CACHE                    0 (descr: 0)
+               CACHE                    0
+               CACHE                    0
+               CACHE                    0
+               STORE_ATTR              27 (_serialized_start)
+               CACHE                    0 (counter: 0)
+               CACHE                    0 (version: 0)
+               CACHE                    0
+               CACHE                    0 (index: 0)
+
+ 122           LOAD_CONST              15 (1500)
+               LOAD_NAME               22 (_globals)
+               LOAD_CONST              14 ('_MAJORLOGINGAMESECURITY')
+               BINARY_OP               26 ([])
+               CACHE                    0 (counter: 0)
+               CACHE                    0 (descr: 0)
+               CACHE                    0
+               CACHE                    0
+               CACHE                    0
+               STORE_ATTR              28 (_serialized_end)
+               CACHE                    0 (counter: 0)
+               CACHE                    0 (version: 0)
+               CACHE                    0
+               CACHE                    0 (index: 0)
+
+ 123           LOAD_CONST              16 (1503)
+               LOAD_NAME               22 (_globals)
+               LOAD_CONST              17 ('_MAJORLOGINRES')
+               BINARY_OP               26 ([])
+               CACHE                    0 (counter: 0)
+               CACHE                    0 (descr: 0)
+               CACHE                    0
+               CACHE                    0
+               CACHE                    0
+               STORE_ATTR              27 (_serialized_start)
+               CACHE                    0 (counter: 0)
+               CACHE                    0 (version: 0)
+               CACHE                    0
+               CACHE                    0 (index: 0)
+
+ 124           LOAD_CONST              18 (1633)
+               LOAD_NAME               22 (_globals)
+               LOAD_CONST              17 ('_MAJORLOGINRES')
+               BINARY_OP               26 ([])
+               CACHE                    0 (counter: 0)
+               CACHE                    0 (descr: 0)
+               CACHE                    0
+               CACHE                    0
+               CACHE                    0
+               STORE_ATTR              28 (_serialized_end)
+               CACHE                    0 (counter: 0)
+               CACHE                    0 (version: 0)
+               CACHE                    0
+               CACHE                    0 (index: 0)
+
+ 125           LOAD_CONST              19 (1635)
+               LOAD_NAME               22 (_globals)
+               LOAD_CONST              20 ('_GETLOGINDATARES')
+               BINARY_OP               26 ([])
+               CACHE                    0 (counter: 0)
+               CACHE                    0 (descr: 0)
+               CACHE                    0
+               CACHE                    0
+               CACHE                    0
+               STORE_ATTR              27 (_serialized_start)
+               CACHE                    0 (counter: 0)
+               CACHE                    0 (version: 0)
+               CACHE                    0
+               CACHE                    0 (index: 0)
+
+ 126           LOAD_CONST              21 (1725)
+               LOAD_NAME               22 (_globals)
+               LOAD_CONST              20 ('_GETLOGINDATARES')
+               BINARY_OP               26 ([])
+               CACHE                    0 (counter: 0)
+               CACHE                    0 (descr: 0)
+               CACHE                    0
+               CACHE                    0
+               CACHE                    0
+               STORE_ATTR              28 (_serialized_end)
+               CACHE                    0 (counter: 0)
+               CACHE                    0 (version: 0)
+               CACHE                    0
+               CACHE                    0 (index: 0)
+
+ 127           LOAD_CONST              22 (1728)
+               LOAD_NAME               22 (_globals)
+               LOAD_CONST              23 ('_STARTMATCH')
+               BINARY_OP               26 ([])
+               CACHE                    0 (counter: 0)
+               CACHE                    0 (descr: 0)
+               CACHE                    0
+               CACHE                    0
+               CACHE                    0
+               STORE_ATTR              27 (_serialized_start)
+               CACHE                    0 (counter: 0)
+               CACHE                    0 (version: 0)
+               CACHE                    0
+               CACHE                    0 (index: 0)
+
+ 128           LOAD_CONST              24 (1952)
+               LOAD_NAME               22 (_globals)
+               LOAD_CONST              23 ('_STARTMATCH')
+               BINARY_OP               26 ([])
+               CACHE                    0 (counter: 0)
+               CACHE                    0 (descr: 0)
+               CACHE                    0
+               CACHE                    0
+               CACHE                    0
+               STORE_ATTR              28 (_serialized_end)
+               CACHE                    0 (counter: 0)
+               CACHE                    0 (version: 0)
+               CACHE                    0
+               CACHE                    0 (index: 0)
+
+ 129           LOAD_CONST              25 (1778)
+               LOAD_NAME               22 (_globals)
+               LOAD_CONST              26 ('_STARTMATCH_NESTED1')
+               BINARY_OP               26 ([])
+               CACHE                    0 (counter: 0)
+               CACHE                    0 (descr: 0)
+               CACHE                    0
+               CACHE                    0
+               CACHE                    0
+               STORE_ATTR              27 (_serialized_start)
+               CACHE                    0 (counter: 0)
+               CACHE                    0 (version: 0)
+               CACHE                    0
+               CACHE                    0 (index: 0)
+
+ 130           LOAD_CONST              24 (1952)
+               LOAD_NAME               22 (_globals)
+               LOAD_CONST              26 ('_STARTMATCH_NESTED1')
+               BINARY_OP               26 ([])
+               CACHE                    0 (counter: 0)
+               CACHE                    0 (descr: 0)
+               CACHE                    0
+               CACHE                    0
+               CACHE                    0
+               STORE_ATTR              28 (_serialized_end)
+               CACHE                    0 (counter: 0)
+               CACHE                    0 (version: 0)
+               CACHE                    0
+               CACHE                    0 (index: 0)
+
+ 131           LOAD_CONST              27 (1892)
+               LOAD_NAME               22 (_globals)
+               LOAD_CONST              28 ('_STARTMATCH_NESTED1_NESTED2')
+               BINARY_OP               26 ([])
+               CACHE                    0 (counter: 0)
+               CACHE                    0 (descr: 0)
+               CACHE                    0
+               CACHE                    0
+               CACHE                    0
+               STORE_ATTR              27 (_serialized_start)
+               CACHE                    0 (counter: 0)
+               CACHE                    0 (version: 0)
+               CACHE                    0
+               CACHE                    0 (index: 0)
+
+ 132           LOAD_CONST              29 (1917)
+               LOAD_NAME               22 (_globals)
+               LOAD_CONST              28 ('_STARTMATCH_NESTED1_NESTED2')
+               BINARY_OP               26 ([])
+               CACHE                    0 (counter: 0)
+               CACHE                    0 (descr: 0)
+               CACHE                    0
+               CACHE                    0
+               CACHE                    0
+               STORE_ATTR              28 (_serialized_end)
+               CACHE                    0 (counter: 0)
+               CACHE                    0 (version: 0)
+               CACHE                    0
+               CACHE                    0 (index: 0)
+
+ 133           LOAD_CONST              30 (1919)
+               LOAD_NAME               22 (_globals)
+               LOAD_CONST              31 ('_STARTMATCH_NESTED1_NESTED3')
+               BINARY_OP               26 ([])
+               CACHE                    0 (counter: 0)
+               CACHE                    0 (descr: 0)
+               CACHE                    0
+               CACHE                    0
+               CACHE                    0
+               STORE_ATTR              27 (_serialized_start)
+               CACHE                    0 (counter: 0)
+               CACHE                    0 (version: 0)
+               CACHE                    0
+               CACHE                    0 (index: 0)
+
+ 134           LOAD_CONST              24 (1952)
+               LOAD_NAME               22 (_globals)
+               LOAD_CONST              31 ('_STARTMATCH_NESTED1_NESTED3')
+               BINARY_OP               26 ([])
+               CACHE                    0 (counter: 0)
+               CACHE                    0 (descr: 0)
+               CACHE                    0
+               CACHE                    0
+               CACHE                    0
+               STORE_ATTR              28 (_serialized_end)
+               CACHE                    0 (counter: 0)
+               CACHE                    0 (version: 0)
+               CACHE                    0
+               CACHE                    0 (index: 0)
+               LOAD_CONST              10 (None)
+               RETURN_VALUE
+
+ 115   L3:     LOAD_CONST              10 (None)
+               RETURN_VALUE
+
+  --   L4:     PUSH_EXC_INFO
+
+  47           LOAD_NAME               16 (Exception)
+               CHECK_EXC_MATCH
+               POP_JUMP_IF_FALSE        5 (to L6)
+               CACHE                    0 (counter: 0)
+               NOT_TAKEN
+               POP_TOP
+
+  48   L5:     POP_EXCEPT
+               EXTENDED_ARG             1
+               JUMP_BACKWARD_NO_INTERRUPT 358 (to L2)
+
+  47   L6:     RERAISE                  0
+
+  --   L7:     COPY                     3
+               POP_EXCEPT
+               RERAISE                  1
+ExceptionTable:
+  L1 to L2 -> L4 [0]
+  L4 to L5 -> L7 [1] lasti
+  L6 to L7 -> L7 [1] lasti
+

@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DELTA Admin Panel</title>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Rajdhani', sans-serif; background: linear-gradient(135deg, #0f0c29, #302b63, #24243e); background-size: 400% 400%; animation: gradientShift 15s ease infinite; min-height: 100vh; color: #fff; overflow-x: hidden; }
+    @keyframes gradientShift { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
+    .particles { position: fixed; top: 0; left: 0; width: 100%; height: 100%; overflow: hidden; z-index: 0; pointer-events: none; }
+    .particle { position: absolute; width: 2px; height: 2px; background: rgba(255,255,255,0.5); border-radius: 50%; animation: floatUp 20s infinite; }
+    @keyframes floatUp { 0%,100% { transform: translateY(0) translateX(0); opacity: 0; } 10% { opacity: 1; } 90% { opacity: 1; } 100% { transform: translateY(-100vh) translateX(100px); opacity: 0; } }
+    .container { position: relative; z-index: 1; max-width: 980px; margin: 0 auto; padding: 20px; }
+    .header { text-align: center; padding: 32px 20px 18px; background: rgba(0,0,0,0.45); border-radius: 20px; margin-bottom: 18px; border: 2px solid rgba(255,107,0,0.3); box-shadow: 0 0 30px rgba(255,107,0,0.2); backdrop-filter: blur(10px); }
+    .header h1 { font-family: 'Orbitron', sans-serif; font-size: clamp(2rem, 4vw, 3rem); background: linear-gradient(45deg, #ff6b00, #ffd700, #ff6b00); background-clip: text; -webkit-background-clip: text; color: transparent; animation: gradientText 3s ease infinite; }
+    .header p { margin-top: 10px; color: #ffd700; letter-spacing: 1px; font-weight: 600; }
+    .nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-bottom: 22px; }
+    .nav button { padding: 12px 18px; border: none; border-radius: 999px; background: rgba(255,255,255,0.08); color: #fff; cursor: pointer; font-weight: 700; transition: all 0.3s ease; }
+    .nav button:hover { background: rgba(255,107,0,0.95); color: #fff; transform: translateY(-1px); }
+    .card { background: rgba(0,0,0,0.55); border: 2px solid rgba(255,107,0,0.25); border-radius: 20px; padding: 28px; box-shadow: 0 20px 50px rgba(0,0,0,0.45); backdrop-filter: blur(10px); }
+    .section-title { font-family: 'Orbitron', sans-serif; font-size: 1.45rem; font-weight: 700; color: #ff6b00; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 18px; text-align: center; }
+    .grid { display: grid; gap: 16px; }
+    .grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    @media (max-width: 760px) { .grid-3, .grid-2 { grid-template-columns: 1fr; } }
+    .input-group { margin-bottom: 18px; }
+    .input-group label { display: block; margin-bottom: 8px; color: #ffd700; font-size: 0.9rem; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; }
+    .input-group input, .input-group textarea { width: 100%; padding: 14px 16px; border-radius: 12px; border: 1px solid rgba(255,107,0,0.25); background: rgba(0,0,0,0.7); color: #fff; font-size: 1rem; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; padding: 15px 22px; border: none; border-radius: 999px; background: linear-gradient(135deg, #ff6b00, #ff8c00); color: #fff; font-size: 1rem; font-weight: 700; cursor: pointer; text-transform: uppercase; letter-spacing: 1px; transition: transform 0.3s ease, box-shadow 0.3s ease; }
+    .btn:hover { transform: translateY(-2px); box-shadow: 0 10px 25px rgba(255,107,0,0.25); }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; transform: none; box-shadow: none; }
+    .alert { display: none; padding: 16px 18px; border-radius: 14px; margin-bottom: 18px; font-weight: 700; backdrop-filter: blur(10px); }
+    .alert.show { display: block; }
+    .alert-success { background: rgba(0,255,136,0.14); border: 1px solid #00ff88; color: #b8ffca; }
+    .alert-error { background: rgba(255,68,68,0.14); border: 1px solid #ff4444; color: #ffbbbb; }
+    .watchlist-table { width: 100%; border-collapse: collapse; margin-top: 18px; }
+    .watchlist-table th, .watchlist-table td { padding: 14px 12px; border-bottom: 1px solid rgba(255,255,255,0.08); text-align: left; font-size: 0.95rem; }
+    .watchlist-table th { color: #ffd700; text-transform: uppercase; letter-spacing: 1px; font-weight: 700; }
+    .watchlist-table td { color: #fff; }
+    .actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 10px; }
+    .badge-pill { display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px; border-radius: 999px; background: rgba(255,255,255,0.06); color: rgba(255,255,255,0.9); font-size: 0.95rem; }
+    .footer { text-align: center; padding: 18px 0 12px; color: rgba(255,255,255,0.55); font-size: 0.92rem; }
+    .footer a { color: #ff6b00; text-decoration: none; font-weight: 700; }
+    .footer a:hover { color: #ffd700; }
+    .logout-btn { background: rgba(255,68,68,0.8); }
+    .logout-btn:hover { background: rgba(255,68,68,1); box-shadow: 0 10px 25px rgba(255,68,68,0.3); }
+  </style>
+</head>
+<body>
+  <div class="particles" id="particles"></div>
+  <div class="container">
+    <div class="header">
+      <h1>DELTA ADMIN</h1>
+      <p>Manage UIDs, tags, and live watchlist status for the viewer panel.</p>
+    </div>
+    <div class="nav">
+      <button onclick="window.location.href='/'">Viewer</button>
+      <button onclick="refreshWatchlist()">Refresh Data</button>
+      <button class="logout-btn" onclick="logout()">🔓 Logout</button>
+    </div>
+    <div id="alert" class="alert"></div>
+
+    <div class="card">
+      <div class="section-title">Bot Accounts</div>
+      <div class="grid grid-2">
+        <div class="input-group">
+          <label for="accountSelect">Active Account</label>
+          <select id="accountSelect" onchange="switchAccount()" style="width: 100%; padding: 10px; border-radius: 12px; border: 1px solid rgba(255,107,0,0.3); background: rgba(0,0,0,0.8); color: #fff; font-family: 'Rajdhani', sans-serif;">
+          </select>
+        </div>
+        <div style="display: flex; gap: 10px; align-items: flex-end;">
+          <button class="btn" onclick="toggleAddAccountForm()" style="flex: 1;">➕ Add Account</button>
+          <button class="btn" onclick="removeActiveAccount()" style="flex: 1; background: rgba(255,68,68,0.8);">🗑️ Remove</button>
+        </div>
+      </div>
+      
+      <div id="addAccountForm" style="display: none; margin-top: 20px; padding-top: 20px; border-top: 1px solid rgba(255,107,0,0.2);">
+        <div class="grid grid-2">
+          <div class="input-group"><label for="newAccId">Account ID</label><input id="newAccId" type="text" placeholder="bot2, bot3, etc."></div>
+          <div class="input-group"><label for="newAccName">Account Name</label><input id="newAccName" type="text" placeholder="My Bot 2"></div>
+          <div class="input-group"><label for="newAccUid">UID</label><input id="newAccUid" type="text" placeholder="Bot UID"></div>
+          <div class="input-group"><label for="newAccPwd">Password</label><input id="newAccPwd" type="password" placeholder="Bot Password"></div>
+        </div>
+        <button class="btn" onclick="addNewAccount()" style="margin-top: 10px; width: 100%;">✓ Create Account</button>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:20px;">
+      <div class="section-title">Add UID to Watchlist</div>
+      <div class="grid grid-3">
+        <div class="input-group"><label for="adminUid">UID</label><input id="adminUid" type="text" placeholder="Player UID"></div>
+        <div class="input-group"><label for="adminAlias">Alias</label><input id="adminAlias" type="text" placeholder="Optional alias"></div>
+        <div class="input-group"><label for="adminTags">Tags / Badge</label><input id="adminTags" type="text" placeholder="Role, badge, notes"></div>
+      </div>
+      <button class="btn" onclick="addUid()">➕ Add UID</button>
+    </div>
+
+    <div class="card" style="margin-top:20px;">
+      <div class="section-title">Watchlist Status</div>
+      <div class="grid grid-3">
+        <div class="tile"><label>Total UIDs</label><strong id="adminCount">0</strong></div>
+        <div class="tile"><label>Connected</label><strong id="adminConnected">Checking...</strong></div>
+        <div class="tile"><label>Last Refresh</label><strong id="adminUpdated">--</strong></div>
+      </div>
+      <div class="input-group" style="margin-top:18px;"><label>Search watchlist</label><input id="adminSearch" type="text" placeholder="Search UID, alias, tags, status"></div>
+      <div id="watchlistTableWrapper"></div>
+    </div>
+
+    <div class="footer" style="line-height: 1.8;">
+      <div style="font-size: 1.1rem; color: #ffd700; margin-bottom: 8px; font-weight: 900;">🙏 Delta Bhai YT 🙏</div>
+      <div>Admin panel • DELTA Status Console</div>
+      <div><small>Project by <strong>Delta Bhai YT</strong></small></div>
+    </div>
+  </div>
+
+  <script>
+    (function createParticles() {
+      const container = document.getElementById('particles');
+      for (let i = 0; i < 40; i++) {
+        const p = document.createElement('div');
+        p.className = 'particle';
+        p.style.left = Math.random() * 100 + '%';
+        p.style.top = Math.random() * 100 + '%';
+        p.style.animationDelay = Math.random() * 20 + 's';
+        p.style.animationDuration = (Math.random() * 10 + 10) + 's';
+        container.appendChild(p);
+      }
+    })();
+
+    function showAlert(message, type) {
+      const el = document.getElementById('alert');
+      el.className = `alert alert-${type} show`;
+      el.textContent = message;
+      clearTimeout(el._timer);
+      el._timer = setTimeout(() => el.classList.remove('show'), 5000);
+    }
+
+    function logout() {
+      if (confirm('Are you sure you want to logout?')) {
+        window.location.href = '/admin/logout';
+      }
+    }
+
+    function toggleAddAccountForm() {
+      const form = document.getElementById('addAccountForm');
+      form.style.display = form.style.display === 'none' ? 'block' : 'none';
+    }
+
+    async function loadAccounts() {
+      try {
+        const res = await fetch('/api/accounts');
+        const data = await res.json();
+        if (!data.success) return;
+        
+        const select = document.getElementById('accountSelect');
+        select.innerHTML = '';
+        
+        data.accounts.forEach(acc => {
+          const option = document.createElement('option');
+          option.value = acc.id;
+          option.textContent = `${acc.name} (${acc.id})`;
+          if (acc.id === data.active_id) option.selected = true;
+          select.appendChild(option);
+        });
+      } catch (err) {
+        console.error('Failed to load accounts:', err);
+      }
+    }
+
+    async function switchAccount() {
+      const accountId = document.getElementById('accountSelect').value;
+      try {
+        const res = await fetch('/api/accounts/switch', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ id: accountId })
+        });
+        const data = await res.json();
+        if (data.success) {
+          showAlert(`Switched to ${accountId}`, 'success');
+          setTimeout(() => location.reload(), 1000);
+        } else {
+          showAlert(data.error || 'Switch failed', 'error');
+        }
+      } catch (err) {
+        showAlert('Error: ' + err.message, 'error');
+      }
+    }
+
+    async function addNewAccount() {
+      const id = document.getElementById('newAccId').value.trim();
+      const name = document.getElementById('newAccName').value.trim();
+      const bot_uid = document.getElementById('newAccUid').value.trim();
+      const bot_password = document.getElementById('newAccPwd').value.trim();
+      
+      if (!id || !name || !bot_uid || !bot_password) {
+        showAlert('All fields required', 'error');
+        return;
+      }
+      
+      try {
+        const res = await fetch('/api/accounts/add', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ id, name, bot_uid, bot_password })
+        });
+        const data = await res.json();
+        if (data.success) {
+          showAlert('Account added successfully', 'success');
+          document.getElementById('newAccId').value = '';
+          document.getElementById('newAccName').value = '';
+          document.getElementById('newAccUid').value = '';
+          document.getElementById('newAccPwd').value = '';
+          toggleAddAccountForm();
+          loadAccounts();
+        } else {
+          showAlert(data.error || 'Add failed', 'error');
+        }
+      } catch (err) {
+        showAlert('Error: ' + err.message, 'error');
+      }
+    }
+
+    async function removeActiveAccount() {
+      const accountId = document.getElementById('accountSelect').value;
+      if (!confirm(`Remove account "${accountId}"?`)) return;
+      
+      try {
+        const res = await fetch('/api/accounts/remove', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ id: accountId })
+        });
+        const data = await res.json();
+        if (data.success) {
+          showAlert('Account removed', 'success');
+          loadAccounts();
+        } else {
+          showAlert(data.error || 'Remove failed', 'error');
+        }
+      } catch (err) {
+        showAlert('Error: ' + err.message, 'error');
+      }
+    }
+
+    async function refreshBotStatus() {
+      try {
+        const res = await fetch('/api/bot_status');
+        const data = await res.json();
+        document.getElementById('adminConnected').textContent = data.connected ? 'Connected' : 'Disconnected';
+      } catch (err) {
+        document.getElementById('adminConnected').textContent = 'Error';
+      }
+    }
+
+    async function refreshWatchlist() {
+      try {
+        const res = await fetch('/api/watchlist');
+        const data = await res.json();
+        if (!data.success) { showAlert('Failed to load watchlist', 'error'); return; }
+        renderWatchlist(data.watchlist, data.statuses);
+        refreshBotStatus();
+      } catch (err) {
+        showAlert('Watchlist refresh error: ' + err.message, 'error');
+      }
+    }
+
+    async function addUid() {
+      const uid = document.getElementById('adminUid').value.trim();
+      const alias = document.getElementById('adminAlias').value.trim();
+      const tags = document.getElementById('adminTags').value.trim();
+      if (!uid) { showAlert('Enter a UID first', 'error'); return; }
+      try {
+        const res = await fetch('/api/watchlist/add', {
+          method: 'POST', headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ uid, alias, tags }),
+        });
+        const data = await res.json();
+        if (!data.success) { showAlert(data.error || 'Add failed', 'error'); return; }
+        showAlert('UID added successfully', 'success');
+        document.getElementById('adminUid').value = '';
+        document.getElementById('adminAlias').value = '';
+        document.getElementById('adminTags').value = '';
+        renderWatchlist(data.watchlist, {});
+        refreshWatchlist();
+      } catch (err) {
+        showAlert('Error: ' + err.message, 'error');
+      }
+    }
+
+    async function removeUid(uid) {
+      if (!confirm('Remove UID ' + uid + ' from watchlist?')) return;
+      try {
+        const res = await fetch('/api/watchlist/remove', {
+          method: 'POST', headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ uid }),
+        });
+        const data = await res.json();
+        if (!data.success) { showAlert(data.error || 'Remove failed', 'error'); return; }
+        showAlert('UID removed', 'success');
+        renderWatchlist(data.watchlist, {});
+        refreshWatchlist();
+      } catch (err) {
+        showAlert('Error: ' + err.message, 'error');
+      }
+    }
+
+    function renderWatchlist(list, statuses) {
+      if (!statuses || Object.keys(statuses).length === 0) {
+        statuses = list.reduce((acc, item) => { acc[item.uid] = { status: 'unknown', mode: 'Unknown', updated_at: null, error: 'No data' }; return acc; }, {});
+      }
+      const searchTerm = document.getElementById('adminSearch').value.trim().toLowerCase();
+      const rows = [];
+      list.forEach(item => {
+        const status = statuses[item.uid] || { status: 'unknown', mode: 'Unknown', updated_at: null, error: 'No data' };
+        const rowText = `${item.uid} ${item.alias || ''} ${item.tags || ''} ${status.status}`.toLowerCase();
+        if (searchTerm && !rowText.includes(searchTerm)) return;
+        rows.push(`
+          <tr>
+            <td>${item.uid}</td>
+            <td>${item.alias || '—'}</td>
+            <td>${item.tags || '—'}</td>
+            <td>${status.status || 'unknown'}</td>
+            <td>${status.mode || 'Unknown'}</td>
+            <td>${status.error ? status.error : 'OK'}</td>
+            <td>${status.updated_at ? new Date(status.updated_at * 1000).toLocaleTimeString() : '--'}</td>
+            <td><button class="btn" style="padding:10px 14px;font-size:0.86rem;" onclick="removeUid('${item.uid}')">Remove</button></td>
+          </tr>
+        `);
+      });
+      document.getElementById('adminCount').textContent = list.length;
+      const wrapper = document.getElementById('watchlistTableWrapper');
+      if (!rows.length) {
+        wrapper.innerHTML = '<div class="watchlist-empty">No watchlist items available.</div>';
+        return;
+      }
+      wrapper.innerHTML = `
+        <div style="overflow-x:auto;">
+          <table class="watchlist-table">
+            <thead><tr><th>UID</th><th>Alias</th><th>Tags</th><th>Status</th><th>Mode</th><th>Notes</th><th>Updated</th><th>Action</th></tr></thead>
+            <tbody>${rows.join('')}</tbody>
+          </table>
+        </div>
+      `;
+    }
+
+    document.getElementById('adminSearch').addEventListener('input', refreshWatchlist);
+
+    window.addEventListener('load', async () => {
+      await loadAccounts();
+      await refreshBotStatus();
+      refreshWatchlist();
+      
+      // Auto-refresh every 3 seconds (real-time)
+      setInterval(refreshWatchlist, 3000);
+      
+      // Refresh bot status every 5 seconds
+      setInterval(refreshBotStatus, 5000);
+    });
+  </script>
+</body>
+</html>

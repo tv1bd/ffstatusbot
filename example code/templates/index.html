@@ -1,0 +1,700 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Free Fire Status Checker</title>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Rajdhani', sans-serif;
+      background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+      background-size: 400% 400%;
+      animation: gradientShift 15s ease infinite;
+      min-height: 100vh;
+      color: #fff;
+      overflow-x: hidden;
+    }
+
+    @keyframes gradientShift {
+      0%   { background-position: 0% 50%; }
+      50%  { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    /* Particles */
+    .particles {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      overflow: hidden;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .particle {
+      position: absolute;
+      width: 2px; height: 2px;
+      background: rgba(255, 255, 255, 0.5);
+      border-radius: 50%;
+      animation: floatUp 20s infinite;
+    }
+
+    @keyframes floatUp {
+      0%, 100% { transform: translateY(0) translateX(0); opacity: 0; }
+      10%       { opacity: 1; }
+      90%       { opacity: 1; }
+      100%      { transform: translateY(-100vh) translateX(100px); opacity: 0; }
+    }
+
+    .container {
+      position: relative;
+      z-index: 1;
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+
+    /* Header */
+    .header {
+      text-align: center;
+      padding: 36px 20px 28px;
+      background: rgba(0, 0, 0, 0.45);
+      border-radius: 20px;
+      margin-bottom: 24px;
+      border: 2px solid rgba(255, 107, 0, 0.3);
+      box-shadow: 0 0 30px rgba(255, 107, 0, 0.2);
+      backdrop-filter: blur(10px);
+    }
+
+    .header h1 {
+      font-family: 'Orbitron', sans-serif;
+      font-size: clamp(1.8em, 5vw, 3em);
+      font-weight: 900;
+      background: linear-gradient(45deg, #ff6b00, #ffd700, #ff6b00);
+      background-size: 200% 200%;
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: gradientText 3s ease infinite;
+      margin-bottom: 8px;
+    }
+
+    @keyframes gradientText {
+      0%, 100% { background-position: 0% 50%; }
+      50%       { background-position: 100% 50%; }
+    }
+
+    .header .subtitle {
+      font-size: 1.1em;
+      color: #ffd700;
+      font-weight: 600;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    .top-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 22px;
+      padding: 14px 20px;
+      background: rgba(0, 0, 0, 0.35);
+      border: 1px solid rgba(255, 107, 0, 0.2);
+      border-radius: 16px;
+      backdrop-filter: blur(10px);
+    }
+
+    .nav-brand {
+      font-size: 0.95em;
+      letter-spacing: 1px;
+      color: #ffd700;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+
+    .nav-btn {
+      padding: 12px 18px;
+      background: rgba(255, 107, 0, 0.15);
+      border: 1px solid rgba(255, 107, 0, 0.35);
+      border-radius: 12px;
+      color: #fff;
+      font-size: 0.95em;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .nav-btn:hover {
+      background: rgba(255, 107, 0, 0.25);
+      transform: translateY(-1px);
+    }
+
+    .main-card.hidden {
+      max-height: 0;
+      opacity: 0;
+      visibility: hidden;
+      overflow: hidden;
+      pointer-events: none;
+      padding-top: 0;
+      padding-bottom: 0;
+      margin-bottom: 0;
+      border-width: 0;
+      box-shadow: none;
+      transition: max-height 0.4s ease, opacity 0.4s ease, visibility 0.4s ease, padding 0.4s ease, margin 0.4s ease;
+    }
+
+    .main-card.visible {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+      max-height: 1000px;
+      padding: 36px;
+      margin-bottom: 24px;
+      border-width: 2px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.7);
+    }
+
+    /* Bot Status Bar */
+    .bot-status {
+      background: rgba(0, 0, 0, 0.6);
+      border: 2px solid;
+      border-radius: 14px;
+      padding: 16px 22px;
+      margin-bottom: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      font-size: 1.1em;
+      font-weight: 700;
+      backdrop-filter: blur(10px);
+      transition: all 0.3s ease;
+      text-align: center;
+    }
+
+    .bot-connected {
+      border-color: #00ff88;
+      background: linear-gradient(135deg, rgba(0, 255, 136, 0.1), rgba(0, 255, 136, 0.05));
+      box-shadow: 0 0 28px rgba(0, 255, 136, 0.25);
+    }
+
+    .bot-disconnected {
+      border-color: #ff4444;
+      background: linear-gradient(135deg, rgba(255, 68, 68, 0.1), rgba(255, 68, 68, 0.05));
+      box-shadow: 0 0 28px rgba(255, 68, 68, 0.25);
+    }
+
+    .bot-info {
+      display: none;
+    }
+
+    .bot-info-row {
+      display: none;
+    }
+
+    .bot-meta {
+      display: none;
+    }
+
+    .reconnect-btn {
+      display: none;
+    }
+
+    /* Alert */
+    .alert {
+      padding: 14px 18px;
+      border-radius: 10px;
+      margin-bottom: 18px;
+      font-weight: 600;
+      font-size: 1em;
+      display: none;
+      backdrop-filter: blur(10px);
+    }
+
+    .alert.show {
+      display: block;
+      animation: slideDown 0.3s ease-out;
+    }
+
+    @keyframes slideDown {
+      from { opacity: 0; transform: translateY(-16px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .alert-success {
+      background: rgba(0, 255, 136, 0.15);
+      border: 2px solid #00ff88;
+      color: #00ff88;
+    }
+
+    .alert-error {
+      background: rgba(255, 68, 68, 0.15);
+      border: 2px solid #ff4444;
+      color: #ff4444;
+    }
+
+    /* Main Card */
+    .main-card {
+      background: rgba(0, 0, 0, 0.5);
+      border: 2px solid rgba(255, 107, 0, 0.3);
+      border-radius: 20px;
+      padding: 36px;
+      backdrop-filter: blur(10px);
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.7);
+      margin-bottom: 24px;
+    }
+
+    .section-title {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 1.5em;
+      font-weight: 700;
+      color: #ff6b00;
+      margin-bottom: 24px;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      text-align: center;
+      text-shadow: 0 0 20px rgba(255, 107, 0, 0.5);
+    }
+
+    .input-group {
+      margin-bottom: 22px;
+    }
+
+    .input-group label {
+      display: block;
+      margin-bottom: 9px;
+      color: #ffd700;
+      font-weight: 600;
+      font-size: 1em;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .input-group input {
+      width: 100%;
+      padding: 14px 18px;
+      background: rgba(0, 0, 0, 0.6);
+      border: 2px solid rgba(255, 107, 0, 0.3);
+      border-radius: 10px;
+      color: #fff;
+      font-size: 1.1em;
+      font-family: 'Rajdhani', sans-serif;
+      font-weight: 600;
+      transition: all 0.3s ease;
+    }
+
+    .input-group input:focus {
+      outline: none;
+      border-color: #ff6b00;
+      box-shadow: 0 0 20px rgba(255, 107, 0, 0.35);
+      background: rgba(0, 0, 0, 0.8);
+    }
+
+    .input-group input::placeholder {
+      color: rgba(255, 255, 255, 0.35);
+    }
+
+    .btn {
+      width: 100%;
+      padding: 17px;
+      background: linear-gradient(135deg, #ff6b00, #ff8c00);
+      border: none;
+      border-radius: 10px;
+      color: #fff;
+      font-size: 1.2em;
+      font-weight: 700;
+      font-family: 'Orbitron', sans-serif;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: 0 5px 20px rgba(255, 107, 0, 0.4);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .btn::before {
+      content: '';
+      position: absolute;
+      top: 0; left: -100%;
+      width: 100%; height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.25), transparent);
+      transition: left 0.5s;
+    }
+
+    .btn:hover::before { left: 100%; }
+
+    .btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 30px rgba(255, 107, 0, 0.6);
+    }
+
+    .btn:active { transform: translateY(0); }
+
+    .btn:disabled {
+      background: rgba(100, 100, 100, 0.5);
+      cursor: not-allowed;
+      box-shadow: none;
+      transform: none;
+    }
+
+    /* Status Result Card */
+    .status-card {
+      background: rgba(0, 0, 0, 0.6);
+      border: 2px solid rgba(255, 107, 0, 0.3);
+      border-radius: 16px;
+      padding: 28px;
+      margin-top: 26px;
+      backdrop-filter: blur(10px);
+      display: none;
+    }
+
+    .status-card.show {
+      display: block;
+      animation: slideUp 0.4s ease-out;
+    }
+
+    @keyframes slideUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .result-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 14px;
+    }
+
+    .result-tile {
+      background: rgba(255, 107, 0, 0.07);
+      border: 1px solid rgba(255, 107, 0, 0.2);
+      border-radius: 10px;
+      padding: 16px;
+    }
+
+    .result-tile label {
+      display: block;
+      color: rgba(255, 215, 0, 0.7);
+      font-size: 0.78em;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 8px;
+    }
+
+    .result-tile strong {
+      display: block;
+      font-size: 1.1em;
+      font-weight: 700;
+      color: #fff;
+      overflow-wrap: anywhere;
+    }
+
+    /* Status Badges */
+    .status-badge {
+      display: inline-block;
+      padding: 6px 16px;
+      border-radius: 20px;
+      font-size: 0.9em;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .badge-solo        { background: linear-gradient(135deg, #9c27b0, #ba68c8); }
+    .badge-insquad     { background: linear-gradient(135deg, #2196f3, #64b5f6); }
+    .badge-ingame      { background: linear-gradient(135deg, #ff9800, #ffb74d); }
+    .badge-offline     { background: linear-gradient(135deg, #f44336, #e57373); }
+    .badge-matchmaking { background: linear-gradient(135deg, #00bcd4, #4dd0e1); }
+    .badge-in_room     { background: linear-gradient(135deg, #4caf50, #81c784); }
+    .badge-social_island { background: linear-gradient(135deg, #009688, #4db6ac); }
+    .badge-unknown     { background: rgba(150, 150, 150, 0.5); }
+
+    /* Loading */
+    .loading {
+      display: inline-block;
+      width: 18px; height: 18px;
+      border: 3px solid rgba(255, 255, 255, 0.3);
+      border-radius: 50%;
+      border-top-color: #fff;
+      animation: spin 0.8s linear infinite;
+      vertical-align: middle;
+      margin-right: 8px;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    /* Footer */
+    .footer {
+      text-align: center;
+      padding: 24px;
+      color: rgba(255, 255, 255, 0.5);
+      font-size: 0.95em;
+    }
+
+    .footer a {
+      color: #ff6b00;
+      text-decoration: none;
+      font-weight: 700;
+      transition: color 0.3s;
+    }
+
+    .footer a:hover { color: #ffd700; }
+
+    @media (max-width: 600px) {
+      .main-card { padding: 22px; }
+      .bot-status { flex-direction: column; align-items: flex-start; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="particles" id="particles"></div>
+
+  <div class="container">
+
+    <!-- Header -->
+    <div class="header">
+      <h1>🔥 FREE FIRE 🔥</h1>
+      <div class="subtitle">⚡ Player Status Checker ⚡</div>
+    </div>
+
+    <div class="top-nav">
+      <div class="nav-brand">Search player status from the nav</div>
+      <button id="searchToggle" class="nav-btn">🔍 Open Search</button>
+    </div>
+
+    <!-- Bot Status Bar -->
+    <div id="botStatus" class="bot-status bot-disconnected">
+      <div id="botStatusText">🔄 Connecting Bot...</div>
+    </div>
+
+    <!-- Alert -->
+    <div id="alert" class="alert"></div>
+
+    <!-- Main Card -->
+    <div class="main-card hidden">
+      <div class="section-title">👤 Check Player Status</div>
+
+      <div class="input-group">
+        <label for="targetUid">🎮 Player UID</label>
+        <input type="text" id="targetUid" inputmode="numeric" autocomplete="off"
+               placeholder="Enter Player UID (e.g., 123456789)">
+      </div>
+
+      <button class="btn" id="checkBtn" onclick="checkStatus()">
+        🔍 Check Status
+      </button>
+
+      <!-- Status Result -->
+      <div id="statusCard" class="status-card"></div>
+    </div>
+
+    <!-- Footer -->
+    <div class="footer">
+      <p style="font-size: 1.1rem; color: #ff6b00; margin-bottom: 8px; font-weight: 900;">🙏 Delta Bhai YT 🙏</p>
+      <p>Free Fire Status Checker • Project by <strong>Delta Bhai YT</strong><br>
+      <small>Developed with ❤️</small></p>
+    </div>
+
+  </div>
+
+  <script>
+    // ── Particles ──────────────────────────────────────────────────────────
+    (function createParticles() {
+      const container = document.getElementById('particles');
+      for (let i = 0; i < 50; i++) {
+        const p = document.createElement('div');
+        p.className = 'particle';
+        p.style.left = Math.random() * 100 + '%';
+        p.style.animationDelay = Math.random() * 20 + 's';
+        p.style.animationDuration = (Math.random() * 10 + 10) + 's';
+        container.appendChild(p);
+      }
+    })();
+
+    // ── Helpers ────────────────────────────────────────────────────────────
+    function showAlert(message, type) {
+      const el = document.getElementById('alert');
+      el.className = `alert alert-${type} show`;
+      el.textContent = message;
+      clearTimeout(el._timer);
+      el._timer = setTimeout(() => el.classList.remove('show'), 5000);
+    }
+
+    function updateBotStatus(info) {
+      const bar  = document.getElementById('botStatus');
+      const text = document.getElementById('botStatusText');
+
+      if (info.connected) {
+        bar.className = 'bot-status bot-connected';
+        text.textContent = '🟢 Bot Connected — Ready to Check Status';
+      } else {
+        bar.className = 'bot-status bot-disconnected';
+        text.textContent = '🔴 Bot Disconnected' + (info.last_error ? ' — ' + info.last_error : '');
+      }
+    }
+
+    async function refreshBotStatus() {
+      try {
+        const res  = await fetch('/api/bot_status');
+        const data = await res.json();
+        updateBotStatus(data);
+        return data.connected;
+      } catch (e) {
+        updateBotStatus({ connected: false, last_error: e.message });
+        return false;
+      }
+    }
+
+    async function reconnectBot() {
+      try {
+        await fetch('/api/reconnect', { method: 'POST' });
+        await refreshBotStatus();
+      } catch (e) {
+        console.error('Reconnect failed:', e);
+      }
+    }
+
+    // ── Status Check ───────────────────────────────────────────────────────
+    async function checkStatus() {
+      const uid = document.getElementById('targetUid').value.trim();
+      if (!uid) {
+        showAlert('⚠️ Please enter a player UID', 'error');
+        return;
+      }
+
+      const btn = document.getElementById('checkBtn');
+      btn.disabled = true;
+      btn.innerHTML = '<span class="loading"></span> Checking...';
+
+      try {
+        const res  = await fetch('/api/status/' + encodeURIComponent(uid));
+        const data = await res.json();
+
+        if (data.success) {
+          renderStatus(data.data);
+          showAlert('✅ Status retrieved successfully!', 'success');
+          await refreshBotStatus();
+        } else {
+          showAlert('❌ ' + (data.error || 'Failed to get status'), 'error');
+        }
+      } catch (e) {
+        showAlert('❌ Error: ' + e.message, 'error');
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = '🔍 Check Status';
+      }
+    }
+
+    function renderStatus(s) {
+      const safe = v => (v === undefined || v === null || v === '') ? '--' : String(v);
+
+      const statusLabels = {
+        solo:          '🟣 SOLO',
+        insquad:       '🔵 IN SQUAD',
+        ingame:        '🟠 IN GAME',
+        offline:       '🔴 OFFLINE',
+        matchmaking:   '🔵 MATCHMAKING',
+        in_room:       '🟢 IN ROOM',
+        social_island: '🏝️ SOCIAL ISLAND',
+      };
+
+      const statusLabel = statusLabels[s.status] || '❓ UNKNOWN';
+      const badgeClass  = 'badge-' + (s.status || 'unknown');
+
+      const pt = s.playing_time || {};
+      const playingTime = (pt.minutes > 0 || pt.seconds > 0)
+        ? `${safe(pt.minutes)}m ${safe(pt.seconds)}s`
+        : '--';
+
+      const squadInfo = (s.squad_count && s.squad_max)
+        ? `${s.squad_count} / ${s.squad_max}`
+        : '--';
+
+      const roomInfo = s.status === 'in_room'
+        ? `${safe(s.room_players)} / ${safe(s.room_max)}`
+        : '--';
+
+      const html = `
+        <div class="result-grid">
+          <div class="result-tile">
+            <label>⚡ Status</label>
+            <strong><span class="status-badge ${badgeClass}">${statusLabel}</span></strong>
+          </div>
+          <div class="result-tile">
+            <label>🎮 Game Mode</label>
+            <strong>${safe(s.mode)}</strong>
+          </div>
+          <div class="result-tile">
+            <label>👥 Squad</label>
+            <strong>${squadInfo}</strong>
+          </div>
+          <div class="result-tile">
+            <label>⏱️ Playing Time</label>
+            <strong>${playingTime}</strong>
+          </div>
+          ${s.device_type ? `
+          <div class="result-tile">
+            <label>📱 Device</label>
+            <strong>${s.device_type === 'Emulator' ? '🖥️ Emulator' : '📱 Phone'}</strong>
+          </div>` : ''}
+          ${s.status === 'in_room' ? `
+          <div class="result-tile">
+            <label>🏠 Room Players</label>
+            <strong>${roomInfo}</strong>
+          </div>` : ''}
+        </div>
+      `;
+
+      const card = document.getElementById('statusCard');
+      card.innerHTML = html;
+      card.classList.add('show');
+    }
+
+    // ── Init ───────────────────────────────────────────────────────────────
+    const searchToggle = document.getElementById('searchToggle');
+    const searchCard = document.querySelector('.main-card');
+
+    function toggleSearchPanel() {
+      const isOpen = searchCard.classList.toggle('visible');
+      searchCard.classList.toggle('hidden', !isOpen);
+      searchToggle.textContent = isOpen ? '✖ Close Search' : '🔍 Open Search';
+      if (isOpen) {
+        document.getElementById('targetUid').focus();
+      }
+    }
+
+    searchToggle.addEventListener('click', toggleSearchPanel);
+
+    window.addEventListener('load', async () => {
+      // Give the keepalive thread a moment to connect
+      await new Promise(r => setTimeout(r, 180));
+      const connected = await refreshBotStatus();
+      if (connected) {
+        showAlert('✅ Bot connected! Ready to check player status.', 'success');
+      } else {
+        showAlert('⚠️ Bot not connected yet. Click Reconnect or wait a moment.', 'error');
+      }
+    });
+
+    // Refresh bot status every 15 seconds
+    setInterval(refreshBotStatus, 150);
+
+    // Enter key support
+    document.getElementById('targetUid').addEventListener('keydown', e => {
+      if (e.key === 'Enter') checkStatus();
+    });
+  </script>
+</body>
+</html>

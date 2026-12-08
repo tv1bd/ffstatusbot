@@ -1,0 +1,244 @@
+Decoded report for: RemoveFriend_Req_pb2.py
+Python marshal code object: <module>
+
+Module names:
+  __doc__
+  google.protobuf
+  descriptor
+  _descriptor
+  descriptor_pool
+  _descriptor_pool
+  symbol_database
+  _symbol_database
+  google.protobuf.internal
+  builder
+  _builder
+  Default
+  _sym_db
+  AddSerializedFile
+  DESCRIPTOR
+  globals
+  _globals
+  BuildMessageAndEnumDescriptors
+  BuildTopDescriptorsAndMessages
+  _USE_C_DESCRIPTORS
+  _options
+  _serialized_start
+  _serialized_end
+
+================================================================================
+Code object: <module>
+Arguments: ()
+Local variables: 
+Global/name references: __doc__, google.protobuf, descriptor, _descriptor, descriptor_pool, _descriptor_pool, symbol_database, _symbol_database, google.protobuf.internal, builder, _builder, Default, _sym_db, AddSerializedFile, DESCRIPTOR, globals, _globals, BuildMessageAndEnumDescriptors, BuildTopDescriptorsAndMessages, _USE_C_DESCRIPTORS, _options, _serialized_start, _serialized_end
+
+Constants:
+  'Generated protocol buffer code — BRYAN CODER Edition.'
+  ('descriptor',)
+  ('descriptor_pool',)
+  ('symbol_database',)
+  ('builder',)
+  b'\n\x16RemoveFriend_Req.proto"4\n\x0cRemoveFriend\x12\x11\n\tAuthorUid\x18\x01 \x01(\x03\x12\x11\n\tTargetUid\x18\x02 \x01(\x03b\x06proto3'
+  'RemoveFriend_Req_pb2'
+  False
+  None
+  '_REMOVEFRIEND'
+
+Disassembly:
+
+  0           RESUME                   0
+
+ 23           LOAD_CONST               0 ('Generated protocol buffer code — BRYAN CODER Edition.')
+              STORE_NAME               0 (__doc__)
+
+ 26           LOAD_SMALL_INT           0
+              LOAD_CONST               1 (('descriptor',))
+              IMPORT_NAME              1 (google.protobuf)
+              IMPORT_FROM              2 (descriptor)
+              STORE_NAME               3 (_descriptor)
+              POP_TOP
+
+ 27           LOAD_SMALL_INT           0
+              LOAD_CONST               2 (('descriptor_pool',))
+              IMPORT_NAME              1 (google.protobuf)
+              IMPORT_FROM              4 (descriptor_pool)
+              STORE_NAME               5 (_descriptor_pool)
+              POP_TOP
+
+ 28           LOAD_SMALL_INT           0
+              LOAD_CONST               3 (('symbol_database',))
+              IMPORT_NAME              1 (google.protobuf)
+              IMPORT_FROM              6 (symbol_database)
+              STORE_NAME               7 (_symbol_database)
+              POP_TOP
+
+ 29           LOAD_SMALL_INT           0
+              LOAD_CONST               4 (('builder',))
+              IMPORT_NAME              8 (google.protobuf.internal)
+              IMPORT_FROM              9 (builder)
+              STORE_NAME              10 (_builder)
+              POP_TOP
+
+ 38           LOAD_NAME                7 (_symbol_database)
+              LOAD_ATTR               22 (Default)
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (version: 0)
+              CACHE                    0
+              CACHE                    0 (keys_version: 0)
+              CACHE                    0
+              CACHE                    0 (descr: 0)
+              CACHE                    0
+              CACHE                    0
+              CACHE                    0
+              PUSH_NULL
+              CALL                     0
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (func_version: 0)
+              CACHE                    0
+              STORE_NAME              12 (_sym_db)
+
+ 57           LOAD_NAME                5 (_descriptor_pool)
+              LOAD_ATTR               22 (Default)
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (version: 0)
+              CACHE                    0
+              CACHE                    0 (keys_version: 0)
+              CACHE                    0
+              CACHE                    0 (descr: 0)
+              CACHE                    0
+              CACHE                    0
+              CACHE                    0
+              PUSH_NULL
+              CALL                     0
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (func_version: 0)
+              CACHE                    0
+              LOAD_ATTR               27 (AddSerializedFile + NULL|self)
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (version: 0)
+              CACHE                    0
+              CACHE                    0 (keys_version: 0)
+              CACHE                    0
+              CACHE                    0 (descr: 0)
+              CACHE                    0
+              CACHE                    0
+              CACHE                    0
+
+ 58           LOAD_CONST               5 (b'\n\x16RemoveFriend_Req.proto"4\n\x0cRemoveFriend\x12\x11\n\tAuthorUid\x18\x01 \x01(\x03\x12\x11\n\tTargetUid\x18\x02 \x01(\x03b\x06proto3')
+
+ 57           CALL                     1
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (func_version: 0)
+              CACHE                    0
+              STORE_NAME              14 (DESCRIPTOR)
+
+ 70           LOAD_NAME               15 (globals)
+              PUSH_NULL
+              CALL                     0
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (func_version: 0)
+              CACHE                    0
+              STORE_NAME              16 (_globals)
+
+ 71           LOAD_NAME               10 (_builder)
+              LOAD_ATTR               34 (BuildMessageAndEnumDescriptors)
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (version: 0)
+              CACHE                    0
+              CACHE                    0 (keys_version: 0)
+              CACHE                    0
+              CACHE                    0 (descr: 0)
+              CACHE                    0
+              CACHE                    0
+              CACHE                    0
+              PUSH_NULL
+              LOAD_NAME               14 (DESCRIPTOR)
+              LOAD_NAME               16 (_globals)
+              CALL                     2
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (func_version: 0)
+              CACHE                    0
+              POP_TOP
+
+ 72           LOAD_NAME               10 (_builder)
+              LOAD_ATTR               36 (BuildTopDescriptorsAndMessages)
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (version: 0)
+              CACHE                    0
+              CACHE                    0 (keys_version: 0)
+              CACHE                    0
+              CACHE                    0 (descr: 0)
+              CACHE                    0
+              CACHE                    0
+              CACHE                    0
+              PUSH_NULL
+              LOAD_NAME               14 (DESCRIPTOR)
+              LOAD_CONST               6 ('RemoveFriend_Req_pb2')
+              LOAD_NAME               16 (_globals)
+              CALL                     3
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (func_version: 0)
+              CACHE                    0
+              POP_TOP
+
+ 79           LOAD_NAME                3 (_descriptor)
+              LOAD_ATTR               38 (_USE_C_DESCRIPTORS)
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (version: 0)
+              CACHE                    0
+              CACHE                    0 (keys_version: 0)
+              CACHE                    0
+              CACHE                    0 (descr: 0)
+              CACHE                    0
+              CACHE                    0
+              CACHE                    0
+              LOAD_CONST               7 (False)
+              COMPARE_OP              88 (bool(==))
+              CACHE                    0 (counter: 0)
+              POP_JUMP_IF_FALSE       38 (to L1)
+              CACHE                    0 (counter: 0)
+              NOT_TAKEN
+
+ 80           LOAD_CONST               8 (None)
+              LOAD_NAME               14 (DESCRIPTOR)
+              STORE_ATTR              20 (_options)
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (version: 0)
+              CACHE                    0
+              CACHE                    0 (index: 0)
+
+ 83           LOAD_SMALL_INT          26
+              LOAD_NAME               16 (_globals)
+              LOAD_CONST               9 ('_REMOVEFRIEND')
+              BINARY_OP               26 ([])
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (descr: 0)
+              CACHE                    0
+              CACHE                    0
+              CACHE                    0
+              STORE_ATTR              21 (_serialized_start)
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (version: 0)
+              CACHE                    0
+              CACHE                    0 (index: 0)
+
+ 84           LOAD_SMALL_INT          78
+              LOAD_NAME               16 (_globals)
+              LOAD_CONST               9 ('_REMOVEFRIEND')
+              BINARY_OP               26 ([])
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (descr: 0)
+              CACHE                    0
+              CACHE                    0
+              CACHE                    0
+              STORE_ATTR              22 (_serialized_end)
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (version: 0)
+              CACHE                    0
+              CACHE                    0 (index: 0)
+              LOAD_CONST               8 (None)
+              RETURN_VALUE
+
+ 79   L1:     LOAD_CONST               8 (None)
+              RETURN_VALUE
+

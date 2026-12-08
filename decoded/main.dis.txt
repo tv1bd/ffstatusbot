@@ -1,0 +1,2675 @@
+Decoded report for: main.py
+Python marshal code object: <module>
+
+Module names:
+  importlib.util
+  importlib
+  os
+  subprocess
+  sys
+  _missing_modules
+  _ensure_requirements
+  asyncio
+  time
+  cfonts
+  render
+  sessions
+  sessions_mod
+  log
+  print_banner
+  run_all
+  __name__
+  run
+  KeyboardInterrupt
+  print
+
+================================================================================
+Code object: <module>
+Arguments: ()
+Local variables: 
+Global/name references: importlib.util, importlib, os, subprocess, sys, _missing_modules, _ensure_requirements, asyncio, time, cfonts, render, sessions, sessions_mod, log, print_banner, run_all, __name__, run, KeyboardInterrupt, print
+
+Constants:
+  0
+  None
+  ('render',)
+  '__main__'
+  '\n\x1b[1;31m▌ NORIX TCP — BOT STOPPED ▌\x1b[0m\n'
+
+Disassembly:
+
+   0           RESUME                   0
+
+   9           LOAD_SMALL_INT           0
+               LOAD_CONST               1 (None)
+               IMPORT_NAME              0 (importlib.util)
+               STORE_NAME               1 (importlib)
+
+  10           LOAD_SMALL_INT           0
+               LOAD_CONST               1 (None)
+               IMPORT_NAME              2 (os)
+               STORE_NAME               2 (os)
+
+  11           LOAD_SMALL_INT           0
+               LOAD_CONST               1 (None)
+               IMPORT_NAME              3 (subprocess)
+               STORE_NAME               3 (subprocess)
+
+  12           LOAD_SMALL_INT           0
+               LOAD_CONST               1 (None)
+               IMPORT_NAME              4 (sys)
+               STORE_NAME               4 (sys)
+
+  15           LOAD_CONST               2 (<code object _missing_modules at 0x0000018A33D65470, file "main.py", line 15>)
+               MAKE_FUNCTION
+               STORE_NAME               5 (_missing_modules)
+
+  28           LOAD_CONST               3 (<code object _ensure_requirements at 0x0000008000E0AF40, file "main.py", line 28>)
+               MAKE_FUNCTION
+               STORE_NAME               6 (_ensure_requirements)
+
+  47           LOAD_NAME                6 (_ensure_requirements)
+               PUSH_NULL
+               CALL                     0
+               CACHE                    0 (counter: 0)
+               CACHE                    0 (func_version: 0)
+               CACHE                    0
+               POP_TOP
+
+  49           LOAD_SMALL_INT           0
+               LOAD_CONST               1 (None)
+               IMPORT_NAME              7 (asyncio)
+               STORE_NAME               7 (asyncio)
+
+  50           LOAD_SMALL_INT           0
+               LOAD_CONST               1 (None)
+               IMPORT_NAME              8 (time)
+               STORE_NAME               8 (time)
+
+  51           LOAD_SMALL_INT           0
+               LOAD_CONST               1 (None)
+               IMPORT_NAME              2 (os)
+               STORE_NAME               2 (os)
+
+  52           LOAD_SMALL_INT           0
+               LOAD_CONST               4 (('render',))
+               IMPORT_NAME              9 (cfonts)
+               IMPORT_FROM             10 (render)
+               STORE_NAME              10 (render)
+               POP_TOP
+
+  54           LOAD_SMALL_INT           0
+               LOAD_CONST               1 (None)
+               IMPORT_NAME             11 (sessions)
+               STORE_NAME              12 (sessions_mod)
+
+  57           LOAD_CONST               5 (<code object log at 0x0000018A33CF9160, file "main.py", line 57>)
+               MAKE_FUNCTION
+               STORE_NAME              13 (log)
+
+  72           LOAD_CONST               6 (<code object print_banner at 0x0000008000E092B0, file "main.py", line 72>)
+               MAKE_FUNCTION
+               STORE_NAME              14 (print_banner)
+
+  90           LOAD_CONST               7 (<code object run_all at 0x0000008000D9A300, file "main.py", line 90>)
+               MAKE_FUNCTION
+               STORE_NAME              15 (run_all)
+
+  99           LOAD_NAME               16 (__name__)
+               LOAD_CONST               8 ('__main__')
+               COMPARE_OP              88 (bool(==))
+               CACHE                    0 (counter: 0)
+               POP_JUMP_IF_FALSE       27 (to L3)
+               CACHE                    0 (counter: 0)
+               NOT_TAKEN
+
+ 100           NOP
+
+ 101   L1:     LOAD_NAME                7 (asyncio)
+               LOAD_ATTR               34 (run)
+               CACHE                    0 (counter: 0)
+               CACHE                    0 (version: 0)
+               CACHE                    0
+               CACHE                    0 (keys_version: 0)
+               CACHE                    0
+               CACHE                    0 (descr: 0)
+               CACHE                    0
+               CACHE                    0
+               CACHE                    0
+               PUSH_NULL
+               LOAD_NAME               15 (run_all)
+               PUSH_NULL
+               CALL                     0
+               CACHE                    0 (counter: 0)
+               CACHE                    0 (func_version: 0)
+               CACHE                    0
+               CALL                     1
+               CACHE                    0 (counter: 0)
+               CACHE                    0 (func_version: 0)
+               CACHE                    0
+               POP_TOP
+       L2:     LOAD_CONST               1 (None)
+               RETURN_VALUE
+
+  99   L3:     LOAD_CONST               1 (None)
+               RETURN_VALUE
+
+  --   L4:     PUSH_EXC_INFO
+
+ 102           LOAD_NAME               18 (KeyboardInterrupt)
+               CHECK_EXC_MATCH
+               POP_JUMP_IF_FALSE       13 (to L6)
+               CACHE                    0 (counter: 0)
+               NOT_TAKEN
+               POP_TOP
+
+ 103           LOAD_NAME               19 (print)
+               PUSH_NULL
+               LOAD_CONST               9 ('\n\x1b[1;31m▌ NORIX TCP — BOT STOPPED ▌\x1b[0m\n')
+               CALL                     1
+               CACHE                    0 (counter: 0)
+               CACHE                    0 (func_version: 0)
+               CACHE                    0
+               POP_TOP
+       L5:     POP_EXCEPT
+               LOAD_CONST               1 (None)
+               RETURN_VALUE
+
+ 102   L6:     RERAISE                  0
+
+  --   L7:     COPY                     3
+               POP_EXCEPT
+               RERAISE                  1
+ExceptionTable:
+  L1 to L2 -> L4 [0]
+  L4 to L5 -> L7 [1] lasti
+  L6 to L7 -> L7 [1] lasti
+
+Disassembly of <code object _missing_modules at 0x0000018A33D65470, file "main.py", line 15>:
+  15           RESUME                   0
+
+  16           BUILD_LIST               0
+               LOAD_CONST               1 (('cfonts', 'httpx', 'aiohttp', 'Crypto', 'jwt', 'requests', 'pytz', 'psutil', 'google.protobuf', 'dotenv'))
+               LIST_EXTEND              1
+               STORE_FAST               0 (need)
+
+  18           BUILD_LIST               0
+               STORE_FAST               1 (out)
+
+  19           LOAD_FAST_BORROW         0 (need)
+               GET_ITER
+       L1:     FOR_ITER                56 (to L5)
+               CACHE                    0 (counter: 0)
+               STORE_FAST               2 (m)
+
+  20           NOP
+
+  21   L2:     LOAD_GLOBAL              0 (importlib)
+               CACHE                    0 (counter: 0)
+               CACHE                    0 (index: 0)
+               CACHE                    0 (module_keys_version: 0)
+               CACHE                    0 (builtin_keys_version: 0)
+               LOAD_ATTR                2 (util)
+               CACHE                    0 (counter: 0)
+               CACHE                    0 (version: 0)
+               CACHE                    0
+               CACHE                    0 (keys_version: 0)
+               CACHE                    0
+               CACHE                    0 (descr: 0)
+               CACHE                    0
+               CACHE                    0
+               CACHE                    0
+               LOAD_ATTR                5 (find_spec + NULL|self)
+               CACHE                    0 (counter: 0)
+               CACHE                    0 (version: 0)
+               CACHE                    0
+               CACHE                    0 (keys_version: 0)
+               CACHE                    0
+               CACHE                    0 (descr: 0)
+               CACHE                    0
+               CACHE                    0
+               CACHE                    0
+               LOAD_FAST_BORROW         2 (m)
+               CALL                     1
+               CACHE                    0 (counter: 0)
+               CACHE                    0 (func_version: 0)
+               CACHE                    0
+               POP_JUMP_IF_NOT_NONE    20 (to L4)
+               CACHE                    0 (counter: 0)
+               NOT_TAKEN
+
+  22           LOAD_FAST_BORROW         1 (out)
+               LOAD_ATTR                7 (append + NULL|self)
+               CACHE                    0 (counter: 0)
+               CACHE                    0 (version: 0)
+               CACHE                    0
+               CACHE                    0 (keys_version: 0)
+               CACHE                    0
+               CACHE                    0 (descr: 0)
+               CACHE                    0
+               CACHE                    0
+               CACHE                    0
+               LOAD_FAST_BORROW         2 (m)
+               CALL                     1
+               CACHE                    0 (counter: 0)
+               CACHE                    0 (func_version: 0)
+               CACHE                    0
+               POP_TOP
+       L3:     JUMP_BACKWARD           56 (to L1)
+               CACHE                    0 (counter: 0)
+
+  21   L4:     JUMP_BACKWARD           58 (to L1)
+               CACHE                    0 (counter: 0)
+
+  19   L5:     END_FOR
+               POP_ITER
+
+  25           LOAD_FAST_BORROW         1 (out)
+               RETURN_VALUE
+
+  --   L6:     PUSH_EXC_INFO
+
+  23           LOAD_GLOBAL              8 (ImportError)
+               CACHE                    0 (counter: 0)
+               CACHE                    0 (index: 0)
+               CACHE                    0 (module_keys_version: 0)
+               CACHE                    0 (builtin_keys_version: 0)
+               LOAD_GLOBAL             10 (ValueError)
+               CACHE                    0 (counter: 0)
+               CACHE                    0 (index: 0)
+               CACHE                    0 (module_keys_version: 0)
+               CACHE                    0 (builtin_keys_version: 0)
+               BUILD_TUPLE              2
+               CHECK_EXC_MATCH
+               POP_JUMP_IF_FALSE       22 (to L8)
+               CACHE                    0 (counter: 0)
+               NOT_TAKEN
+               POP_TOP
+
+  24           LOAD_FAST                1 (out)
+               LOAD_ATTR                7 (append + NULL|self)
+               CACHE                    0 (counter: 0)
+               CACHE                    0 (version: 0)
+               CACHE                    0
+               CACHE                    0 (keys_version: 0)
+               CACHE                    0
+               CACHE                    0 (descr: 0)
+               CACHE                    0
+               CACHE                    0
+               CACHE                    0
+               LOAD_FAST                2 (m)
+               CALL                     1
+               CACHE                    0 (counter: 0)
+               CACHE                    0 (func_version: 0)
+               CACHE                    0
+               POP_TOP
+       L7:     POP_EXCEPT
+               JUMP_BACKWARD           99 (to L1)
+               CACHE                    0 (counter: 0)
+
+  23   L8:     RERAISE                  0
+
+  --   L9:     COPY                     3
+               POP_EXCEPT
+               RERAISE                  1
+ExceptionTable:
+  L2 to L3 -> L6 [1]
+  L6 to L7 -> L9 [2] lasti
+  L8 to L9 -> L9 [2] lasti
+
+Disassembly of <code object _ensure_requirements at 0x0000008000E0AF40, file "main.py", line 28>:
+ 28           RESUME                   0
+
+ 29           LOAD_GLOBAL              1 (_missing_modules + NULL)
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (index: 0)
+              CACHE                    0 (module_keys_version: 0)
+              CACHE                    0 (builtin_keys_version: 0)
+              CALL                     0
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (func_version: 0)
+              CACHE                    0
+              STORE_FAST               0 (missing)
+
+ 30           LOAD_FAST_BORROW         0 (missing)
+              TO_BOOL
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (version: 0)
+              CACHE                    0
+              POP_JUMP_IF_TRUE         3 (to L1)
+              CACHE                    0 (counter: 0)
+              NOT_TAKEN
+
+ 31           LOAD_CONST               0 (None)
+              RETURN_VALUE
+
+ 32   L1:     LOAD_GLOBAL              2 (os)
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (index: 0)
+              CACHE                    0 (module_keys_version: 0)
+              CACHE                    0 (builtin_keys_version: 0)
+              LOAD_ATTR                4 (environ)
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (version: 0)
+              CACHE                    0
+              CACHE                    0 (keys_version: 0)
+              CACHE                    0
+              CACHE                    0 (descr: 0)
+              CACHE                    0
+              CACHE                    0
+              CACHE                    0
+              LOAD_ATTR                7 (get + NULL|self)
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (version: 0)
+              CACHE                    0
+              CACHE                    0 (keys_version: 0)
+              CACHE                    0
+              CACHE                    0 (descr: 0)
+              CACHE                    0
+              CACHE                    0
+              CACHE                    0
+              LOAD_CONST               1 ('_BOT_PIP_DONE')
+              CALL                     1
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (func_version: 0)
+              CACHE                    0
+              LOAD_CONST               2 ('1')
+              COMPARE_OP              88 (bool(==))
+              CACHE                    0 (counter: 0)
+              POP_JUMP_IF_FALSE       30 (to L2)
+              CACHE                    0 (counter: 0)
+              NOT_TAKEN
+
+ 33           LOAD_GLOBAL              9 (print + NULL)
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (index: 0)
+              CACHE                    0 (module_keys_version: 0)
+              CACHE                    0 (builtin_keys_version: 0)
+              LOAD_CONST               3 ('[setup] still missing after install:')
+              LOAD_CONST               4 (', ')
+              LOAD_ATTR               11 (join + NULL|self)
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (version: 0)
+              CACHE                    0
+              CACHE                    0 (keys_version: 0)
+              CACHE                    0
+              CACHE                    0 (descr: 0)
+              CACHE                    0
+              CACHE                    0
+              CACHE                    0
+              LOAD_FAST_BORROW         0 (missing)
+              CALL                     1
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (func_version: 0)
+              CACHE                    0
+              CALL                     2
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (func_version: 0)
+              CACHE                    0
+              POP_TOP
+
+ 34           LOAD_CONST               0 (None)
+              RETURN_VALUE
+
+ 35   L2:     LOAD_GLOBAL              9 (print + NULL)
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (index: 0)
+              CACHE                    0 (module_keys_version: 0)
+              CACHE                    0 (builtin_keys_version: 0)
+              LOAD_CONST               5 ('[setup] missing libraries:')
+              LOAD_CONST               4 (', ')
+              LOAD_ATTR               11 (join + NULL|self)
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (version: 0)
+              CACHE                    0
+              CACHE                    0 (keys_version: 0)
+              CACHE                    0
+              CACHE                    0 (descr: 0)
+              CACHE                    0
+              CACHE                    0
+              CACHE                    0
+              LOAD_FAST_BORROW         0 (missing)
+              CALL                     1
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (func_version: 0)
+              CACHE                    0
+              LOAD_CONST               6 ('-> installing (1-3 min) ...')
+              LOAD_CONST               7 (True)
+              LOAD_CONST               8 (('flush',))
+              CALL_KW                  4
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (func_version: 0)
+              CACHE                    0
+              POP_TOP
+
+ 36           LOAD_GLOBAL              2 (os)
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (index: 0)
+              CACHE                    0 (module_keys_version: 0)
+              CACHE                    0 (builtin_keys_version: 0)
+              LOAD_ATTR               12 (path)
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (version: 0)
+              CACHE                    0
+              CACHE                    0 (keys_version: 0)
+              CACHE                    0
+              CACHE                    0 (descr: 0)
+              CACHE                    0
+              CACHE                    0
+              CACHE                    0
+              LOAD_ATTR               11 (join + NULL|self)
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (version: 0)
+              CACHE                    0
+              CACHE                    0 (keys_version: 0)
+              CACHE                    0
+              CACHE                    0 (descr: 0)
+              CACHE                    0
+              CACHE                    0
+              CACHE                    0
+              LOAD_GLOBAL              2 (os)
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (index: 0)
+              CACHE                    0 (module_keys_version: 0)
+              CACHE                    0 (builtin_keys_version: 0)
+              LOAD_ATTR               12 (path)
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (version: 0)
+              CACHE                    0
+              CACHE                    0 (keys_version: 0)
+              CACHE                    0
+              CACHE                    0 (descr: 0)
+              CACHE                    0
+              CACHE                    0
+              CACHE                    0
+              LOAD_ATTR               15 (dirname + NULL|self)
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (version: 0)
+              CACHE                    0
+              CACHE                    0 (keys_version: 0)
+              CACHE                    0
+              CACHE                    0 (descr: 0)
+              CACHE                    0
+              CACHE                    0
+              CACHE                    0
+              LOAD_GLOBAL              2 (os)
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (index: 0)
+              CACHE                    0 (module_keys_version: 0)
+              CACHE                    0 (builtin_keys_version: 0)
+              LOAD_ATTR               12 (path)
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (version: 0)
+              CACHE                    0
+              CACHE                    0 (keys_version: 0)
+              CACHE                    0
+              CACHE                    0 (descr: 0)
+              CACHE                    0
+              CACHE                    0
+              CACHE                    0
+              LOAD_ATTR               17 (abspath + NULL|self)
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (version: 0)
+              CACHE                    0
+              CACHE                    0 (keys_version: 0)
+              CACHE                    0
+              CACHE                    0 (descr: 0)
+              CACHE                    0
+              CACHE                    0
+              CACHE                    0
+              LOAD_GLOBAL             18 (__file__)
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (index: 0)
+              CACHE                    0 (module_keys_version: 0)
+              CACHE                    0 (builtin_keys_version: 0)
+              CALL                     1
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (func_version: 0)
+              CACHE                    0
+              CALL                     1
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (func_version: 0)
+              CACHE                    0
+              LOAD_CONST               9 ('requirements.txt')
+              CALL                     2
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (func_version: 0)
+              CACHE                    0
+              STORE_FAST               1 (req)
+
+ 37           LOAD_GLOBAL             20 (sys)
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (index: 0)
+              CACHE                    0 (module_keys_version: 0)
+              CACHE                    0 (builtin_keys_version: 0)
+              LOAD_ATTR               22 (executable)
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (version: 0)
+              CACHE                    0
+              CACHE                    0 (keys_version: 0)
+              CACHE                    0
+              CACHE                    0 (descr: 0)
+              CACHE                    0
+              CACHE                    0
+              CACHE                    0
+              LOAD_CONST              10 ('-m')
+              LOAD_CONST              11 ('pip')
+              LOAD_CONST              12 ('install')
+              LOAD_CONST              13 ('--no-input')
+              LOAD_CONST              14 ('-r')
+              LOAD_FAST_BORROW         1 (req)
+              BUILD_LIST               7
+              STORE_FAST               2 (base)
+
+ 38           BUILD_LIST               0
+              LOAD_CONST              15 ('--user')
+              BUILD_LIST               1
+              LOAD_CONST              16 ('--break-system-packages')
+              BUILD_LIST               1
+              BUILD_TUPLE              3
+              GET_ITER
+      L3:     FOR_ITER               143 (to L5)
+              CACHE                    0 (counter: 0)
+              STORE_FAST               3 (extra)
+
+ 39           LOAD_GLOBAL             24 (subprocess)
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (index: 0)
+              CACHE                    0 (module_keys_version: 0)
+              CACHE                    0 (builtin_keys_version: 0)
+              LOAD_ATTR               26 (call)
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (version: 0)
+              CACHE                    0
+              CACHE                    0 (keys_version: 0)
+              CACHE                    0
+              CACHE                    0 (descr: 0)
+              CACHE                    0
+              CACHE                    0
+              CACHE                    0
+              PUSH_NULL
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 35 (base, extra)
+              BINARY_OP                0 (+)
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (descr: 0)
+              CACHE                    0
+              CACHE                    0
+              CACHE                    0
+              CALL                     1
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (func_version: 0)
+              CACHE                    0
+              LOAD_SMALL_INT           0
+              COMPARE_OP              88 (bool(==))
+              CACHE                    0 (counter: 0)
+              POP_JUMP_IF_TRUE         3 (to L4)
+              CACHE                    0 (counter: 0)
+              NOT_TAKEN
+              JUMP_BACKWARD           38 (to L3)
+              CACHE                    0 (counter: 0)
+
+ 40   L4:     LOAD_GLOBAL              9 (print + NULL)
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (index: 0)
+              CACHE                    0 (module_keys_version: 0)
+              CACHE                    0 (builtin_keys_version: 0)
+              LOAD_CONST              17 ('[setup] install OK -> restarting ...')
+              LOAD_CONST               7 (True)
+              LOAD_CONST               8 (('flush',))
+              CALL_KW                  2
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (func_version: 0)
+              CACHE                    0
+              POP_TOP
+
+ 41           LOAD_CONST               2 ('1')
+              LOAD_GLOBAL              2 (os)
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (index: 0)
+              CACHE                    0 (module_keys_version: 0)
+              CACHE                    0 (builtin_keys_version: 0)
+              LOAD_ATTR                4 (environ)
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (version: 0)
+              CACHE                    0
+              CACHE                    0 (keys_version: 0)
+              CACHE                    0
+              CACHE                    0 (descr: 0)
+              CACHE                    0
+              CACHE                    0
+              CACHE                    0
+              LOAD_CONST               1 ('_BOT_PIP_DONE')
+              STORE_SUBSCR
+              CACHE                    0 (counter: 0)
+
+ 42           LOAD_GLOBAL              2 (os)
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (index: 0)
+              CACHE                    0 (module_keys_version: 0)
+              CACHE                    0 (builtin_keys_version: 0)
+              LOAD_ATTR               28 (execv)
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (version: 0)
+              CACHE                    0
+              CACHE                    0 (keys_version: 0)
+              CACHE                    0
+              CACHE                    0 (descr: 0)
+              CACHE                    0
+              CACHE                    0
+              CACHE                    0
+              PUSH_NULL
+              LOAD_GLOBAL             20 (sys)
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (index: 0)
+              CACHE                    0 (module_keys_version: 0)
+              CACHE                    0 (builtin_keys_version: 0)
+              LOAD_ATTR               22 (executable)
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (version: 0)
+              CACHE                    0
+              CACHE                    0 (keys_version: 0)
+              CACHE                    0
+              CACHE                    0 (descr: 0)
+              CACHE                    0
+              CACHE                    0
+              CACHE                    0
+              LOAD_GLOBAL             20 (sys)
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (index: 0)
+              CACHE                    0 (module_keys_version: 0)
+              CACHE                    0 (builtin_keys_version: 0)
+              LOAD_ATTR               22 (executable)
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (version: 0)
+              CACHE                    0
+              CACHE                    0 (keys_version: 0)
+              CACHE                    0
+              CACHE                    0 (descr: 0)
+              CACHE                    0
+              CACHE                    0
+              CACHE                    0
+              BUILD_LIST               1
+              LOAD_GLOBAL             20 (sys)
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (index: 0)
+              CACHE                    0 (module_keys_version: 0)
+              CACHE                    0 (builtin_keys_version: 0)
+              LOAD_ATTR               30 (argv)
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (version: 0)
+              CACHE                    0
+              CACHE                    0 (keys_version: 0)
+              CACHE                    0
+              CACHE                    0 (descr: 0)
+              CACHE                    0
+              CACHE                    0
+              CACHE                    0
+              BINARY_OP                0 (+)
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (descr: 0)
+              CACHE                    0
+              CACHE                    0
+              CACHE                    0
+              CALL                     2
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (func_version: 0)
+              CACHE                    0
+              POP_TOP
+              JUMP_BACKWARD          145 (to L3)
+              CACHE                    0 (counter: 0)
+
+ 38   L5:     END_FOR
+              POP_ITER
+
+ 43           LOAD_GLOBAL              9 (print + NULL)
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (index: 0)
+              CACHE                    0 (module_keys_version: 0)
+              CACHE                    0 (builtin_keys_version: 0)
+              LOAD_CONST              18 ('[setup] pip install FAILED. Open Terminal and run: python -m pip install -r requirements.txt')
+              LOAD_CONST               7 (True)
+              LOAD_CONST               8 (('flush',))
+              CALL_KW                  2
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (func_version: 0)
+              CACHE                    0
+              POP_TOP
+
+ 44           LOAD_GLOBAL             20 (sys)
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (index: 0)
+              CACHE                    0 (module_keys_version: 0)
+              CACHE                    0 (builtin_keys_version: 0)
+              LOAD_ATTR               32 (exit)
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (version: 0)
+              CACHE                    0
+              CACHE                    0 (keys_version: 0)
+              CACHE                    0
+              CACHE                    0 (descr: 0)
+              CACHE                    0
+              CACHE                    0
+              CACHE                    0
+              PUSH_NULL
+              LOAD_SMALL_INT           1
+              CALL                     1
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (func_version: 0)
+              CACHE                    0
+              POP_TOP
+              LOAD_CONST               0 (None)
+              RETURN_VALUE
+
+Disassembly of <code object log at 0x0000018A33CF9160, file "main.py", line 57>:
+ 57           RESUME                   0
+
+ 59           LOAD_CONST               0 ('INFO')
+              LOAD_CONST              14 (('\x1b[1;36m', 'ℹ'))
+
+ 60           LOAD_CONST               1 ('OK')
+              LOAD_CONST              15 (('\x1b[1;32m', '✔'))
+
+ 61           LOAD_CONST               2 ('WAIT')
+              LOAD_CONST              16 (('\x1b[1;33m', '⏳'))
+
+ 62           LOAD_CONST               3 ('WARN')
+              LOAD_CONST              17 (('\x1b[1;33m', '⚠'))
+
+ 63           LOAD_CONST               4 ('ERROR')
+              LOAD_CONST              18 (('\x1b[1;31m', '✘'))
+
+ 64           LOAD_CONST               5 ('BOT')
+              LOAD_CONST              19 (('\x1b[1;35m', '★'))
+
+ 58           BUILD_MAP                6
+              STORE_FAST               2 (icons)
+
+ 66           LOAD_FAST_BORROW         2 (icons)
+              LOAD_ATTR                1 (get + NULL|self)
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (version: 0)
+              CACHE                    0
+              CACHE                    0 (keys_version: 0)
+              CACHE                    0
+              CACHE                    0 (descr: 0)
+              CACHE                    0
+              CACHE                    0
+              CACHE                    0
+              LOAD_FAST_BORROW         0 (level)
+              LOAD_CONST              20 (('\x1b[1;37m', '•'))
+              CALL                     2
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (func_version: 0)
+              CACHE                    0
+              UNPACK_SEQUENCE          2
+              CACHE                    0 (counter: 0)
+              STORE_FAST_STORE_FAST   52 (color, icon)
+
+ 67           LOAD_CONST               6 ('\x1b[0m')
+              STORE_FAST               5 (reset)
+
+ 68           LOAD_GLOBAL              2 (time)
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (index: 0)
+              CACHE                    0 (module_keys_version: 0)
+              CACHE                    0 (builtin_keys_version: 0)
+              LOAD_ATTR                4 (strftime)
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (version: 0)
+              CACHE                    0
+              CACHE                    0 (keys_version: 0)
+              CACHE                    0
+              CACHE                    0 (descr: 0)
+              CACHE                    0
+              CACHE                    0
+              CACHE                    0
+              PUSH_NULL
+              LOAD_CONST               7 ('%H:%M:%S')
+              CALL                     1
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (func_version: 0)
+              CACHE                    0
+              STORE_FAST               6 (ts)
+
+ 69           LOAD_GLOBAL              7 (print + NULL)
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (index: 0)
+              CACHE                    0 (module_keys_version: 0)
+              CACHE                    0 (builtin_keys_version: 0)
+              LOAD_CONST               8 ('\x1b[1;90m[')
+              LOAD_FAST_BORROW         6 (ts)
+              FORMAT_SIMPLE
+              LOAD_CONST               9 (']')
+              LOAD_FAST_BORROW         5 (reset)
+              FORMAT_SIMPLE
+              LOAD_CONST              10 (' ')
+              LOAD_FAST_BORROW         3 (color)
+              FORMAT_SIMPLE
+              LOAD_FAST_BORROW         4 (icon)
+              FORMAT_SIMPLE
+              LOAD_CONST              10 (' ')
+              LOAD_FAST_BORROW         0 (level)
+              LOAD_CONST              11 ('<5')
+              FORMAT_WITH_SPEC
+              LOAD_FAST_BORROW         5 (reset)
+              FORMAT_SIMPLE
+              LOAD_CONST              12 (' │ ')
+              LOAD_FAST_BORROW         1 (message)
+              FORMAT_SIMPLE
+              BUILD_STRING            12
+              CALL                     1
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (func_version: 0)
+              CACHE                    0
+              POP_TOP
+              LOAD_CONST              13 (None)
+              RETURN_VALUE
+
+Disassembly of <code object print_banner at 0x0000008000E092B0, file "main.py", line 72>:
+ 72           RESUME                   0
+
+ 74           LOAD_GLOBAL              0 (os)
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (index: 0)
+              CACHE                    0 (module_keys_version: 0)
+              CACHE                    0 (builtin_keys_version: 0)
+              LOAD_ATTR                2 (system)
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (version: 0)
+              CACHE                    0
+              CACHE                    0 (keys_version: 0)
+              CACHE                    0
+              CACHE                    0 (descr: 0)
+              CACHE                    0
+              CACHE                    0
+              CACHE                    0
+              PUSH_NULL
+              LOAD_CONST               1 ('clear')
+              CALL                     1
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (func_version: 0)
+              CACHE                    0
+              POP_TOP
+
+ 75           LOAD_GLOBAL              5 (print + NULL)
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (index: 0)
+              CACHE                    0 (module_keys_version: 0)
+              CACHE                    0 (builtin_keys_version: 0)
+              CALL                     0
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (func_version: 0)
+              CACHE                    0
+              POP_TOP
+
+ 76           LOAD_GLOBAL              5 (print + NULL)
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (index: 0)
+              CACHE                    0 (module_keys_version: 0)
+              CACHE                    0 (builtin_keys_version: 0)
+              LOAD_GLOBAL              7 (render + NULL)
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (index: 0)
+              CACHE                    0 (module_keys_version: 0)
+              CACHE                    0 (builtin_keys_version: 0)
+              LOAD_CONST               2 ('NORIX')
+              LOAD_CONST               3 ('red')
+              LOAD_CONST               4 ('white')
+              BUILD_LIST               2
+              LOAD_CONST               5 ('center')
+              LOAD_CONST               6 (('colors', 'align'))
+              CALL_KW                  3
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (func_version: 0)
+              CACHE                    0
+              CALL                     1
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (func_version: 0)
+              CACHE                    0
+              POP_TOP
+
+ 77           LOAD_GLOBAL              5 (print + NULL)
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (index: 0)
+              CACHE                    0 (module_keys_version: 0)
+              CACHE                    0 (builtin_keys_version: 0)
+              LOAD_GLOBAL              7 (render + NULL)
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (index: 0)
+              CACHE                    0 (module_keys_version: 0)
+              CACHE                    0 (builtin_keys_version: 0)
+              LOAD_CONST               7 ('TCP')
+              LOAD_CONST               8 ('cyan')
+              LOAD_CONST               4 ('white')
+              BUILD_LIST               2
+              LOAD_CONST               5 ('center')
+              LOAD_CONST               6 (('colors', 'align'))
+              CALL_KW                  3
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (func_version: 0)
+              CACHE                    0
+              CALL                     1
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (func_version: 0)
+              CACHE                    0
+              POP_TOP
+
+ 78           LOAD_GLOBAL              5 (print + NULL)
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (index: 0)
+              CACHE                    0 (module_keys_version: 0)
+              CACHE                    0 (builtin_keys_version: 0)
+              CALL                     0
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (func_version: 0)
+              CACHE                    0
+              POP_TOP
+
+ 79           LOAD_GLOBAL              5 (print + NULL)
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (index: 0)
+              CACHE                    0 (module_keys_version: 0)
+              CACHE                    0 (builtin_keys_version: 0)
+              LOAD_CONST               9 ('\x1b[1;35m')
+              LOAD_CONST              18 ('════════════════════════════════════════════════════════════')
+              FORMAT_SIMPLE
+              LOAD_CONST              10 ('\x1b[0m')
+              BUILD_STRING             3
+              CALL                     1
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (func_version: 0)
+              CACHE                    0
+              POP_TOP
+
+ 80           LOAD_GLOBAL              5 (print + NULL)
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (index: 0)
+              CACHE                    0 (module_keys_version: 0)
+              CACHE                    0 (builtin_keys_version: 0)
+              LOAD_CONST              11 ('\x1b[1;33m')
+              LOAD_CONST              12 ('NORIX TCP TCP  •  PREMIUM')
+              LOAD_ATTR                9 (center + NULL|self)
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (version: 0)
+              CACHE                    0
+              CACHE                    0 (keys_version: 0)
+              CACHE                    0
+              CACHE                    0 (descr: 0)
+              CACHE                    0
+              CACHE                    0
+              CACHE                    0
+              LOAD_SMALL_INT          60
+              CALL                     1
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (func_version: 0)
+              CACHE                    0
+              FORMAT_SIMPLE
+              LOAD_CONST              10 ('\x1b[0m')
+              BUILD_STRING             3
+              CALL                     1
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (func_version: 0)
+              CACHE                    0
+              POP_TOP
+
+ 81           LOAD_GLOBAL              5 (print + NULL)
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (index: 0)
+              CACHE                    0 (module_keys_version: 0)
+              CACHE                    0 (builtin_keys_version: 0)
+              LOAD_CONST               9 ('\x1b[1;35m')
+              LOAD_CONST              18 ('════════════════════════════════════════════════════════════')
+              FORMAT_SIMPLE
+              LOAD_CONST              10 ('\x1b[0m')
+              BUILD_STRING             3
+              CALL                     1
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (func_version: 0)
+              CACHE                    0
+              POP_TOP
+
+ 82           LOAD_GLOBAL              5 (print + NULL)
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (index: 0)
+              CACHE                    0 (module_keys_version: 0)
+              CACHE                    0 (builtin_keys_version: 0)
+              LOAD_CONST              13 ('\x1b[1;37m')
+              LOAD_CONST              14 ('EVO  •  TEAM  •  MATCH  •  ONLINE')
+              LOAD_ATTR                9 (center + NULL|self)
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (version: 0)
+              CACHE                    0
+              CACHE                    0 (keys_version: 0)
+              CACHE                    0
+              CACHE                    0 (descr: 0)
+              CACHE                    0
+              CACHE                    0
+              CACHE                    0
+              LOAD_SMALL_INT          60
+              CALL                     1
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (func_version: 0)
+              CACHE                    0
+              FORMAT_SIMPLE
+              LOAD_CONST              10 ('\x1b[0m')
+              BUILD_STRING             3
+              CALL                     1
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (func_version: 0)
+              CACHE                    0
+              POP_TOP
+
+ 83           LOAD_GLOBAL              5 (print + NULL)
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (index: 0)
+              CACHE                    0 (module_keys_version: 0)
+              CACHE                    0 (builtin_keys_version: 0)
+              LOAD_CONST               9 ('\x1b[1;35m')
+              LOAD_CONST              18 ('════════════════════════════════════════════════════════════')
+              FORMAT_SIMPLE
+              LOAD_CONST              10 ('\x1b[0m')
+              BUILD_STRING             3
+              CALL                     1
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (func_version: 0)
+              CACHE                    0
+              POP_TOP
+
+ 84           LOAD_GLOBAL              5 (print + NULL)
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (index: 0)
+              CACHE                    0 (module_keys_version: 0)
+              CACHE                    0 (builtin_keys_version: 0)
+              LOAD_CONST              15 ('\x1b[1;36m')
+              LOAD_CONST              16 ('© NORIX TCP PREMIUM')
+              LOAD_ATTR                9 (center + NULL|self)
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (version: 0)
+              CACHE                    0
+              CACHE                    0 (keys_version: 0)
+              CACHE                    0
+              CACHE                    0 (descr: 0)
+              CACHE                    0
+              CACHE                    0
+              CACHE                    0
+              LOAD_SMALL_INT          60
+              CALL                     1
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (func_version: 0)
+              CACHE                    0
+              FORMAT_SIMPLE
+              LOAD_CONST              10 ('\x1b[0m')
+              BUILD_STRING             3
+              CALL                     1
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (func_version: 0)
+              CACHE                    0
+              POP_TOP
+
+ 85           LOAD_GLOBAL              5 (print + NULL)
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (index: 0)
+              CACHE                    0 (module_keys_version: 0)
+              CACHE                    0 (builtin_keys_version: 0)
+              LOAD_CONST               9 ('\x1b[1;35m')
+              LOAD_CONST              18 ('════════════════════════════════════════════════════════════')
+              FORMAT_SIMPLE
+              LOAD_CONST              10 ('\x1b[0m')
+              BUILD_STRING             3
+              CALL                     1
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (func_version: 0)
+              CACHE                    0
+              POP_TOP
+
+ 86           LOAD_GLOBAL              5 (print + NULL)
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (index: 0)
+              CACHE                    0 (module_keys_version: 0)
+              CACHE                    0 (builtin_keys_version: 0)
+              LOAD_CONST               9 ('\x1b[1;35m')
+              LOAD_CONST              18 ('════════════════════════════════════════════════════════════')
+              FORMAT_SIMPLE
+              LOAD_CONST              10 ('\x1b[0m')
+              BUILD_STRING             3
+              CALL                     1
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (func_version: 0)
+              CACHE                    0
+              POP_TOP
+
+ 87           LOAD_GLOBAL              5 (print + NULL)
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (index: 0)
+              CACHE                    0 (module_keys_version: 0)
+              CACHE                    0 (builtin_keys_version: 0)
+              CALL                     0
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (func_version: 0)
+              CACHE                    0
+              POP_TOP
+              LOAD_CONST              17 (None)
+              RETURN_VALUE
+
+Disassembly of <code object run_all at 0x0000008000D9A300, file "main.py", line 90>:
+  90            RETURN_GENERATOR
+                POP_TOP
+        L1:     RESUME                   0
+
+  91            LOAD_GLOBAL              1 (print_banner + NULL)
+                CACHE                    0 (counter: 0)
+                CACHE                    0 (index: 0)
+                CACHE                    0 (module_keys_version: 0)
+                CACHE                    0 (builtin_keys_version: 0)
+                CALL                     0
+                CACHE                    0 (counter: 0)
+                CACHE                    0 (func_version: 0)
+                CACHE                    0
+                POP_TOP
+
+  92            LOAD_GLOBAL              2 (sessions_mod)
+                CACHE                    0 (counter: 0)
+                CACHE                    0 (index: 0)
+                CACHE                    0 (module_keys_version: 0)
+                CACHE                    0 (builtin_keys_version: 0)
+                LOAD_ATTR                4 (load_sessions)
+                CACHE                    0 (counter: 0)
+                CACHE                    0 (version: 0)
+                CACHE                    0
+                CACHE                    0 (keys_version: 0)
+                CACHE                    0
+                CACHE                    0 (descr: 0)
+                CACHE                    0
+                CACHE                    0
+                CACHE                    0
+                PUSH_NULL
+                CALL                     0
+                CACHE                    0 (counter: 0)
+                CACHE                    0 (func_version: 0)
+                CACHE                    0
+                STORE_FAST               0 (sessions)
+
+  93            LOAD_GLOBAL              7 (log + NULL)
+                CACHE                    0 (counter: 0)
+                CACHE                    0 (index: 0)
+                CACHE                    0 (module_keys_version: 0)
+                CACHE                    0 (builtin_keys_version: 0)
+                LOAD_CONST               0 ('INFO')
+                LOAD_CONST               1 ('Servers loaded : ')
+                LOAD_CONST               2 (', ')
+                LOAD_ATTR                9 (join + NULL|self)
+                CACHE                    0 (counter: 0)
+                CACHE                    0 (version: 0)
+                CACHE                    0
+                CACHE                    0 (keys_version: 0)
+                CACHE                    0
+                CACHE                    0 (descr: 0)
+                CACHE                    0
+                CACHE                    0
+                CACHE                    0
+                LOAD_FAST_BORROW         0 (sessions)
+                LOAD_ATTR               11 (keys + NULL|self)
+                CACHE                    0 (counter: 0)
+                CACHE                    0 (version: 0)
+                CACHE                    0
+                CACHE                    0 (keys_version: 0)
+                CACHE                    0
+                CACHE                    0 (descr: 0)
+                CACHE                    0
+                CACHE                    0
+                CACHE                    0
+                CALL                     0
+                CACHE                    0 (counter: 0)
+                CACHE                    0 (func_version: 0)
+                CACHE                    0
+                CALL                     1
+                CACHE                    0 (counter: 0)
+                CACHE                    0 (func_version: 0)
+                CACHE                    0
+                BINARY_OP                0 (+)
+                CACHE                    0 (counter: 0)
+                CACHE                    0 (descr: 0)
+                CACHE                    0
+                CACHE                    0
+                CACHE                    0
+                CALL                     2
+                CACHE                    0 (counter: 0)
+                CACHE                    0 (func_version: 0)
+                CACHE                    0
+                POP_TOP
+
+  94            LOAD_GLOBAL              7 (log + NULL)
+                CACHE                    0 (counter: 0)
+                CACHE                    0 (index: 0)
+                CACHE                    0 (module_keys_version: 0)
+                CACHE                    0 (builtin_keys_version: 0)
+                LOAD_CONST               0 ('INFO')
+                LOAD_CONST               3 ('Default server : ')
+                LOAD_GLOBAL              2 (sessions_mod)
+                CACHE                    0 (counter: 0)
+                CACHE                    0 (index: 0)
+                CACHE                    0 (module_keys_version: 0)
+                CACHE                    0 (builtin_keys_version: 0)
+                LOAD_ATTR               12 (DEFAULT_REGION)
+                CACHE                    0 (counter: 0)
+                CACHE                    0 (version: 0)
+                CACHE                    0
+                CACHE                    0 (keys_version: 0)
+                CACHE                    0
+                CACHE                    0 (descr: 0)
+                CACHE                    0
+                CACHE                    0
+                CACHE                    0
+                FORMAT_SIMPLE
+                BUILD_STRING             2
+                CALL                     2
+                CACHE                    0 (counter: 0)
+                CACHE                    0 (func_version: 0)
+                CACHE                    0
+                POP_TOP
+
+  95            LOAD_GLOBAL             15 (print + NULL)
+                CACHE                    0 (counter: 0)
+                CACHE                    0 (index: 0)
+                CACHE                    0 (module_keys_version: 0)
+                CACHE                    0 (builtin_keys_version: 0)
+                CALL                     0
+                CACHE                    0 (counter: 0)
+                CACHE                    0 (func_version: 0)
+                CACHE                    0
+                POP_TOP
+
+  96            LOAD_GLOBAL             16 (asyncio)
+                CACHE                    0 (counter: 0)
+                CACHE                    0 (index: 0)
+                CACHE                    0 (module_keys_version: 0)
+                CACHE                    0 (builtin_keys_version: 0)
+                LOAD_ATTR               18 (gather)
+                CACHE                    0 (counter: 0)
+                CACHE                    0 (version: 0)
+                CACHE                    0
+                CACHE                    0 (keys_version: 0)
+                CACHE                    0
+                CACHE                    0 (descr: 0)
+                CACHE                    0
+                CACHE                    0
+                CACHE                    0
+                PUSH_NULL
+                LOAD_FAST_BORROW         0 (sessions)
+                LOAD_ATTR               21 (values + NULL|self)
+                CACHE                    0 (counter: 0)
+                CACHE                    0 (version: 0)
+                CACHE                    0
+                CACHE                    0 (keys_version: 0)
+                CACHE                    0
+                CACHE                    0 (descr: 0)
+                CACHE                    0
+                CACHE                    0
+                CACHE                    0
+                CALL                     0
+                CACHE                    0 (counter: 0)
+                CACHE                    0 (func_version: 0)
+                CACHE                    0
+                GET_ITER
+                LOAD_FAST_AND_CLEAR      1 (s_)
+                SWAP                     2
+        L2:     BUILD_LIST               0
+                SWAP                     2
+        L3:     FOR_ITER                18 (to L4)
+                CACHE                    0 (counter: 0)
+                STORE_FAST_LOAD_FAST    17 (s_, s_)
+                LOAD_ATTR               23 (run_forever + NULL|self)
+                CACHE                    0 (counter: 0)
+                CACHE                    0 (version: 0)
+                CACHE                    0
+                CACHE                    0 (keys_version: 0)
+                CACHE                    0
+                CACHE                    0 (descr: 0)
+                CACHE                    0
+                CACHE                    0
+                CACHE                    0
+                CALL                     0
+                CACHE                    0 (counter: 0)
+                CACHE                    0 (func_version: 0)
+                CACHE                    0
+                LIST_APPEND              2
+                JUMP_BACKWARD           20 (to L3)
+                CACHE                    0 (counter: 0)
+        L4:     END_FOR
+                POP_ITER
+        L5:     SWAP                     2
+                STORE_FAST               1 (s_)
+                PUSH_NULL
+                CALL_FUNCTION_EX
+                GET_AWAITABLE            0
+                LOAD_CONST               4 (None)
+        L6:     SEND                     3 (to L9)
+                CACHE                    0 (counter: 0)
+        L7:     YIELD_VALUE              1
+        L8:     RESUME                   3
+                JUMP_BACKWARD_NO_INTERRUPT 5 (to L6)
+        L9:     END_SEND
+                POP_TOP
+                LOAD_CONST               4 (None)
+                RETURN_VALUE
+
+  --   L10:     SWAP                     2
+                POP_TOP
+
+  96            SWAP                     2
+                STORE_FAST               1 (s_)
+                RERAISE                  0
+       L11:     CLEANUP_THROW
+       L12:     JUMP_BACKWARD_NO_INTERRUPT 11 (to L9)
+
+  --   L13:     CALL_INTRINSIC_1         3 (INTRINSIC_STOPITERATION_ERROR)
+                RERAISE                  1
+ExceptionTable:
+  L1 to L2 -> L13 [0] lasti
+  L2 to L5 -> L10 [4]
+  L5 to L7 -> L13 [0] lasti
+  L7 to L8 -> L11 [2]
+  L8 to L12 -> L13 [0] lasti
+
+
+================================================================================
+Code object: <module>._missing_modules
+Arguments: ()
+Local variables: need, out, m
+Global/name references: importlib, util, find_spec, append, ImportError, ValueError
+
+Constants:
+  'cfonts'
+  ('cfonts', 'httpx', 'aiohttp', 'Crypto', 'jwt', 'requests', 'pytz', 'psutil', 'google.protobuf', 'dotenv')
+
+Disassembly:
+
+  15           RESUME                   0
+
+  16           BUILD_LIST               0
+               LOAD_CONST               1 (('cfonts', 'httpx', 'aiohttp', 'Crypto', 'jwt', 'requests', 'pytz', 'psutil', 'google.protobuf', 'dotenv'))
+               LIST_EXTEND              1
+               STORE_FAST               0 (need)
+
+  18           BUILD_LIST               0
+               STORE_FAST               1 (out)
+
+  19           LOAD_FAST_BORROW         0 (need)
+               GET_ITER
+       L1:     FOR_ITER                56 (to L5)
+               CACHE                    0 (counter: 0)
+               STORE_FAST               2 (m)
+
+  20           NOP
+
+  21   L2:     LOAD_GLOBAL              0 (importlib)
+               CACHE                    0 (counter: 0)
+               CACHE                    0 (index: 0)
+               CACHE                    0 (module_keys_version: 0)
+               CACHE                    0 (builtin_keys_version: 0)
+               LOAD_ATTR                2 (util)
+               CACHE                    0 (counter: 0)
+               CACHE                    0 (version: 0)
+               CACHE                    0
+               CACHE                    0 (keys_version: 0)
+               CACHE                    0
+               CACHE                    0 (descr: 0)
+               CACHE                    0
+               CACHE                    0
+               CACHE                    0
+               LOAD_ATTR                5 (find_spec + NULL|self)
+               CACHE                    0 (counter: 0)
+               CACHE                    0 (version: 0)
+               CACHE                    0
+               CACHE                    0 (keys_version: 0)
+               CACHE                    0
+               CACHE                    0 (descr: 0)
+               CACHE                    0
+               CACHE                    0
+               CACHE                    0
+               LOAD_FAST_BORROW         2 (m)
+               CALL                     1
+               CACHE                    0 (counter: 0)
+               CACHE                    0 (func_version: 0)
+               CACHE                    0
+               POP_JUMP_IF_NOT_NONE    20 (to L4)
+               CACHE                    0 (counter: 0)
+               NOT_TAKEN
+
+  22           LOAD_FAST_BORROW         1 (out)
+               LOAD_ATTR                7 (append + NULL|self)
+               CACHE                    0 (counter: 0)
+               CACHE                    0 (version: 0)
+               CACHE                    0
+               CACHE                    0 (keys_version: 0)
+               CACHE                    0
+               CACHE                    0 (descr: 0)
+               CACHE                    0
+               CACHE                    0
+               CACHE                    0
+               LOAD_FAST_BORROW         2 (m)
+               CALL                     1
+               CACHE                    0 (counter: 0)
+               CACHE                    0 (func_version: 0)
+               CACHE                    0
+               POP_TOP
+       L3:     JUMP_BACKWARD           56 (to L1)
+               CACHE                    0 (counter: 0)
+
+  21   L4:     JUMP_BACKWARD           58 (to L1)
+               CACHE                    0 (counter: 0)
+
+  19   L5:     END_FOR
+               POP_ITER
+
+  25           LOAD_FAST_BORROW         1 (out)
+               RETURN_VALUE
+
+  --   L6:     PUSH_EXC_INFO
+
+  23           LOAD_GLOBAL              8 (ImportError)
+               CACHE                    0 (counter: 0)
+               CACHE                    0 (index: 0)
+               CACHE                    0 (module_keys_version: 0)
+               CACHE                    0 (builtin_keys_version: 0)
+               LOAD_GLOBAL             10 (ValueError)
+               CACHE                    0 (counter: 0)
+               CACHE                    0 (index: 0)
+               CACHE                    0 (module_keys_version: 0)
+               CACHE                    0 (builtin_keys_version: 0)
+               BUILD_TUPLE              2
+               CHECK_EXC_MATCH
+               POP_JUMP_IF_FALSE       22 (to L8)
+               CACHE                    0 (counter: 0)
+               NOT_TAKEN
+               POP_TOP
+
+  24           LOAD_FAST                1 (out)
+               LOAD_ATTR                7 (append + NULL|self)
+               CACHE                    0 (counter: 0)
+               CACHE                    0 (version: 0)
+               CACHE                    0
+               CACHE                    0 (keys_version: 0)
+               CACHE                    0
+               CACHE                    0 (descr: 0)
+               CACHE                    0
+               CACHE                    0
+               CACHE                    0
+               LOAD_FAST                2 (m)
+               CALL                     1
+               CACHE                    0 (counter: 0)
+               CACHE                    0 (func_version: 0)
+               CACHE                    0
+               POP_TOP
+       L7:     POP_EXCEPT
+               JUMP_BACKWARD           99 (to L1)
+               CACHE                    0 (counter: 0)
+
+  23   L8:     RERAISE                  0
+
+  --   L9:     COPY                     3
+               POP_EXCEPT
+               RERAISE                  1
+ExceptionTable:
+  L2 to L3 -> L6 [1]
+  L6 to L7 -> L9 [2] lasti
+  L8 to L9 -> L9 [2] lasti
+
+
+================================================================================
+Code object: <module>._ensure_requirements
+Arguments: ()
+Local variables: missing, req, base, extra
+Global/name references: _missing_modules, os, environ, get, print, join, path, dirname, abspath, __file__, sys, executable, subprocess, call, execv, argv, exit
+
+Constants:
+  None
+  '_BOT_PIP_DONE'
+  '1'
+  '[setup] still missing after install:'
+  ', '
+  '[setup] missing libraries:'
+  '-> installing (1-3 min) ...'
+  True
+  ('flush',)
+  'requirements.txt'
+  '-m'
+  'pip'
+  'install'
+  '--no-input'
+  '-r'
+  '--user'
+  '--break-system-packages'
+  '[setup] install OK -> restarting ...'
+  '[setup] pip install FAILED. Open Terminal and run: python -m pip install -r requirements.txt'
+
+Disassembly:
+
+ 28           RESUME                   0
+
+ 29           LOAD_GLOBAL              1 (_missing_modules + NULL)
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (index: 0)
+              CACHE                    0 (module_keys_version: 0)
+              CACHE                    0 (builtin_keys_version: 0)
+              CALL                     0
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (func_version: 0)
+              CACHE                    0
+              STORE_FAST               0 (missing)
+
+ 30           LOAD_FAST_BORROW         0 (missing)
+              TO_BOOL
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (version: 0)
+              CACHE                    0
+              POP_JUMP_IF_TRUE         3 (to L1)
+              CACHE                    0 (counter: 0)
+              NOT_TAKEN
+
+ 31           LOAD_CONST               0 (None)
+              RETURN_VALUE
+
+ 32   L1:     LOAD_GLOBAL              2 (os)
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (index: 0)
+              CACHE                    0 (module_keys_version: 0)
+              CACHE                    0 (builtin_keys_version: 0)
+              LOAD_ATTR                4 (environ)
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (version: 0)
+              CACHE                    0
+              CACHE                    0 (keys_version: 0)
+              CACHE                    0
+              CACHE                    0 (descr: 0)
+              CACHE                    0
+              CACHE                    0
+              CACHE                    0
+              LOAD_ATTR                7 (get + NULL|self)
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (version: 0)
+              CACHE                    0
+              CACHE                    0 (keys_version: 0)
+              CACHE                    0
+              CACHE                    0 (descr: 0)
+              CACHE                    0
+              CACHE                    0
+              CACHE                    0
+              LOAD_CONST               1 ('_BOT_PIP_DONE')
+              CALL                     1
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (func_version: 0)
+              CACHE                    0
+              LOAD_CONST               2 ('1')
+              COMPARE_OP              88 (bool(==))
+              CACHE                    0 (counter: 0)
+              POP_JUMP_IF_FALSE       30 (to L2)
+              CACHE                    0 (counter: 0)
+              NOT_TAKEN
+
+ 33           LOAD_GLOBAL              9 (print + NULL)
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (index: 0)
+              CACHE                    0 (module_keys_version: 0)
+              CACHE                    0 (builtin_keys_version: 0)
+              LOAD_CONST               3 ('[setup] still missing after install:')
+              LOAD_CONST               4 (', ')
+              LOAD_ATTR               11 (join + NULL|self)
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (version: 0)
+              CACHE                    0
+              CACHE                    0 (keys_version: 0)
+              CACHE                    0
+              CACHE                    0 (descr: 0)
+              CACHE                    0
+              CACHE                    0
+              CACHE                    0
+              LOAD_FAST_BORROW         0 (missing)
+              CALL                     1
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (func_version: 0)
+              CACHE                    0
+              CALL                     2
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (func_version: 0)
+              CACHE                    0
+              POP_TOP
+
+ 34           LOAD_CONST               0 (None)
+              RETURN_VALUE
+
+ 35   L2:     LOAD_GLOBAL              9 (print + NULL)
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (index: 0)
+              CACHE                    0 (module_keys_version: 0)
+              CACHE                    0 (builtin_keys_version: 0)
+              LOAD_CONST               5 ('[setup] missing libraries:')
+              LOAD_CONST               4 (', ')
+              LOAD_ATTR               11 (join + NULL|self)
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (version: 0)
+              CACHE                    0
+              CACHE                    0 (keys_version: 0)
+              CACHE                    0
+              CACHE                    0 (descr: 0)
+              CACHE                    0
+              CACHE                    0
+              CACHE                    0
+              LOAD_FAST_BORROW         0 (missing)
+              CALL                     1
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (func_version: 0)
+              CACHE                    0
+              LOAD_CONST               6 ('-> installing (1-3 min) ...')
+              LOAD_CONST               7 (True)
+              LOAD_CONST               8 (('flush',))
+              CALL_KW                  4
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (func_version: 0)
+              CACHE                    0
+              POP_TOP
+
+ 36           LOAD_GLOBAL              2 (os)
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (index: 0)
+              CACHE                    0 (module_keys_version: 0)
+              CACHE                    0 (builtin_keys_version: 0)
+              LOAD_ATTR               12 (path)
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (version: 0)
+              CACHE                    0
+              CACHE                    0 (keys_version: 0)
+              CACHE                    0
+              CACHE                    0 (descr: 0)
+              CACHE                    0
+              CACHE                    0
+              CACHE                    0
+              LOAD_ATTR               11 (join + NULL|self)
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (version: 0)
+              CACHE                    0
+              CACHE                    0 (keys_version: 0)
+              CACHE                    0
+              CACHE                    0 (descr: 0)
+              CACHE                    0
+              CACHE                    0
+              CACHE                    0
+              LOAD_GLOBAL              2 (os)
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (index: 0)
+              CACHE                    0 (module_keys_version: 0)
+              CACHE                    0 (builtin_keys_version: 0)
+              LOAD_ATTR               12 (path)
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (version: 0)
+              CACHE                    0
+              CACHE                    0 (keys_version: 0)
+              CACHE                    0
+              CACHE                    0 (descr: 0)
+              CACHE                    0
+              CACHE                    0
+              CACHE                    0
+              LOAD_ATTR               15 (dirname + NULL|self)
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (version: 0)
+              CACHE                    0
+              CACHE                    0 (keys_version: 0)
+              CACHE                    0
+              CACHE                    0 (descr: 0)
+              CACHE                    0
+              CACHE                    0
+              CACHE                    0
+              LOAD_GLOBAL              2 (os)
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (index: 0)
+              CACHE                    0 (module_keys_version: 0)
+              CACHE                    0 (builtin_keys_version: 0)
+              LOAD_ATTR               12 (path)
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (version: 0)
+              CACHE                    0
+              CACHE                    0 (keys_version: 0)
+              CACHE                    0
+              CACHE                    0 (descr: 0)
+              CACHE                    0
+              CACHE                    0
+              CACHE                    0
+              LOAD_ATTR               17 (abspath + NULL|self)
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (version: 0)
+              CACHE                    0
+              CACHE                    0 (keys_version: 0)
+              CACHE                    0
+              CACHE                    0 (descr: 0)
+              CACHE                    0
+              CACHE                    0
+              CACHE                    0
+              LOAD_GLOBAL             18 (__file__)
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (index: 0)
+              CACHE                    0 (module_keys_version: 0)
+              CACHE                    0 (builtin_keys_version: 0)
+              CALL                     1
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (func_version: 0)
+              CACHE                    0
+              CALL                     1
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (func_version: 0)
+              CACHE                    0
+              LOAD_CONST               9 ('requirements.txt')
+              CALL                     2
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (func_version: 0)
+              CACHE                    0
+              STORE_FAST               1 (req)
+
+ 37           LOAD_GLOBAL             20 (sys)
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (index: 0)
+              CACHE                    0 (module_keys_version: 0)
+              CACHE                    0 (builtin_keys_version: 0)
+              LOAD_ATTR               22 (executable)
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (version: 0)
+              CACHE                    0
+              CACHE                    0 (keys_version: 0)
+              CACHE                    0
+              CACHE                    0 (descr: 0)
+              CACHE                    0
+              CACHE                    0
+              CACHE                    0
+              LOAD_CONST              10 ('-m')
+              LOAD_CONST              11 ('pip')
+              LOAD_CONST              12 ('install')
+              LOAD_CONST              13 ('--no-input')
+              LOAD_CONST              14 ('-r')
+              LOAD_FAST_BORROW         1 (req)
+              BUILD_LIST               7
+              STORE_FAST               2 (base)
+
+ 38           BUILD_LIST               0
+              LOAD_CONST              15 ('--user')
+              BUILD_LIST               1
+              LOAD_CONST              16 ('--break-system-packages')
+              BUILD_LIST               1
+              BUILD_TUPLE              3
+              GET_ITER
+      L3:     FOR_ITER               143 (to L5)
+              CACHE                    0 (counter: 0)
+              STORE_FAST               3 (extra)
+
+ 39           LOAD_GLOBAL             24 (subprocess)
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (index: 0)
+              CACHE                    0 (module_keys_version: 0)
+              CACHE                    0 (builtin_keys_version: 0)
+              LOAD_ATTR               26 (call)
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (version: 0)
+              CACHE                    0
+              CACHE                    0 (keys_version: 0)
+              CACHE                    0
+              CACHE                    0 (descr: 0)
+              CACHE                    0
+              CACHE                    0
+              CACHE                    0
+              PUSH_NULL
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 35 (base, extra)
+              BINARY_OP                0 (+)
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (descr: 0)
+              CACHE                    0
+              CACHE                    0
+              CACHE                    0
+              CALL                     1
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (func_version: 0)
+              CACHE                    0
+              LOAD_SMALL_INT           0
+              COMPARE_OP              88 (bool(==))
+              CACHE                    0 (counter: 0)
+              POP_JUMP_IF_TRUE         3 (to L4)
+              CACHE                    0 (counter: 0)
+              NOT_TAKEN
+              JUMP_BACKWARD           38 (to L3)
+              CACHE                    0 (counter: 0)
+
+ 40   L4:     LOAD_GLOBAL              9 (print + NULL)
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (index: 0)
+              CACHE                    0 (module_keys_version: 0)
+              CACHE                    0 (builtin_keys_version: 0)
+              LOAD_CONST              17 ('[setup] install OK -> restarting ...')
+              LOAD_CONST               7 (True)
+              LOAD_CONST               8 (('flush',))
+              CALL_KW                  2
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (func_version: 0)
+              CACHE                    0
+              POP_TOP
+
+ 41           LOAD_CONST               2 ('1')
+              LOAD_GLOBAL              2 (os)
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (index: 0)
+              CACHE                    0 (module_keys_version: 0)
+              CACHE                    0 (builtin_keys_version: 0)
+              LOAD_ATTR                4 (environ)
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (version: 0)
+              CACHE                    0
+              CACHE                    0 (keys_version: 0)
+              CACHE                    0
+              CACHE                    0 (descr: 0)
+              CACHE                    0
+              CACHE                    0
+              CACHE                    0
+              LOAD_CONST               1 ('_BOT_PIP_DONE')
+              STORE_SUBSCR
+              CACHE                    0 (counter: 0)
+
+ 42           LOAD_GLOBAL              2 (os)
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (index: 0)
+              CACHE                    0 (module_keys_version: 0)
+              CACHE                    0 (builtin_keys_version: 0)
+              LOAD_ATTR               28 (execv)
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (version: 0)
+              CACHE                    0
+              CACHE                    0 (keys_version: 0)
+              CACHE                    0
+              CACHE                    0 (descr: 0)
+              CACHE                    0
+              CACHE                    0
+              CACHE                    0
+              PUSH_NULL
+              LOAD_GLOBAL             20 (sys)
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (index: 0)
+              CACHE                    0 (module_keys_version: 0)
+              CACHE                    0 (builtin_keys_version: 0)
+              LOAD_ATTR               22 (executable)
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (version: 0)
+              CACHE                    0
+              CACHE                    0 (keys_version: 0)
+              CACHE                    0
+              CACHE                    0 (descr: 0)
+              CACHE                    0
+              CACHE                    0
+              CACHE                    0
+              LOAD_GLOBAL             20 (sys)
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (index: 0)
+              CACHE                    0 (module_keys_version: 0)
+              CACHE                    0 (builtin_keys_version: 0)
+              LOAD_ATTR               22 (executable)
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (version: 0)
+              CACHE                    0
+              CACHE                    0 (keys_version: 0)
+              CACHE                    0
+              CACHE                    0 (descr: 0)
+              CACHE                    0
+              CACHE                    0
+              CACHE                    0
+              BUILD_LIST               1
+              LOAD_GLOBAL             20 (sys)
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (index: 0)
+              CACHE                    0 (module_keys_version: 0)
+              CACHE                    0 (builtin_keys_version: 0)
+              LOAD_ATTR               30 (argv)
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (version: 0)
+              CACHE                    0
+              CACHE                    0 (keys_version: 0)
+              CACHE                    0
+              CACHE                    0 (descr: 0)
+              CACHE                    0
+              CACHE                    0
+              CACHE                    0
+              BINARY_OP                0 (+)
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (descr: 0)
+              CACHE                    0
+              CACHE                    0
+              CACHE                    0
+              CALL                     2
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (func_version: 0)
+              CACHE                    0
+              POP_TOP
+              JUMP_BACKWARD          145 (to L3)
+              CACHE                    0 (counter: 0)
+
+ 38   L5:     END_FOR
+              POP_ITER
+
+ 43           LOAD_GLOBAL              9 (print + NULL)
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (index: 0)
+              CACHE                    0 (module_keys_version: 0)
+              CACHE                    0 (builtin_keys_version: 0)
+              LOAD_CONST              18 ('[setup] pip install FAILED. Open Terminal and run: python -m pip install -r requirements.txt')
+              LOAD_CONST               7 (True)
+              LOAD_CONST               8 (('flush',))
+              CALL_KW                  2
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (func_version: 0)
+              CACHE                    0
+              POP_TOP
+
+ 44           LOAD_GLOBAL             20 (sys)
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (index: 0)
+              CACHE                    0 (module_keys_version: 0)
+              CACHE                    0 (builtin_keys_version: 0)
+              LOAD_ATTR               32 (exit)
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (version: 0)
+              CACHE                    0
+              CACHE                    0 (keys_version: 0)
+              CACHE                    0
+              CACHE                    0 (descr: 0)
+              CACHE                    0
+              CACHE                    0
+              CACHE                    0
+              PUSH_NULL
+              LOAD_SMALL_INT           1
+              CALL                     1
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (func_version: 0)
+              CACHE                    0
+              POP_TOP
+              LOAD_CONST               0 (None)
+              RETURN_VALUE
+
+
+================================================================================
+Code object: <module>.log
+Arguments: ('level', 'message')
+Local variables: level, message, icons, color, icon, reset, ts
+Global/name references: get, time, strftime, print
+
+Constants:
+  'INFO'
+  'OK'
+  'WAIT'
+  'WARN'
+  'ERROR'
+  'BOT'
+  '\x1b[0m'
+  '%H:%M:%S'
+  '\x1b[1;90m['
+  ']'
+  ' '
+  '<5'
+  ' │ '
+  None
+  ('\x1b[1;36m', 'ℹ')
+  ('\x1b[1;32m', '✔')
+  ('\x1b[1;33m', '⏳')
+  ('\x1b[1;33m', '⚠')
+  ('\x1b[1;31m', '✘')
+  ('\x1b[1;35m', '★')
+  ('\x1b[1;37m', '•')
+
+Disassembly:
+
+ 57           RESUME                   0
+
+ 59           LOAD_CONST               0 ('INFO')
+              LOAD_CONST              14 (('\x1b[1;36m', 'ℹ'))
+
+ 60           LOAD_CONST               1 ('OK')
+              LOAD_CONST              15 (('\x1b[1;32m', '✔'))
+
+ 61           LOAD_CONST               2 ('WAIT')
+              LOAD_CONST              16 (('\x1b[1;33m', '⏳'))
+
+ 62           LOAD_CONST               3 ('WARN')
+              LOAD_CONST              17 (('\x1b[1;33m', '⚠'))
+
+ 63           LOAD_CONST               4 ('ERROR')
+              LOAD_CONST              18 (('\x1b[1;31m', '✘'))
+
+ 64           LOAD_CONST               5 ('BOT')
+              LOAD_CONST              19 (('\x1b[1;35m', '★'))
+
+ 58           BUILD_MAP                6
+              STORE_FAST               2 (icons)
+
+ 66           LOAD_FAST_BORROW         2 (icons)
+              LOAD_ATTR                1 (get + NULL|self)
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (version: 0)
+              CACHE                    0
+              CACHE                    0 (keys_version: 0)
+              CACHE                    0
+              CACHE                    0 (descr: 0)
+              CACHE                    0
+              CACHE                    0
+              CACHE                    0
+              LOAD_FAST_BORROW         0 (level)
+              LOAD_CONST              20 (('\x1b[1;37m', '•'))
+              CALL                     2
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (func_version: 0)
+              CACHE                    0
+              UNPACK_SEQUENCE          2
+              CACHE                    0 (counter: 0)
+              STORE_FAST_STORE_FAST   52 (color, icon)
+
+ 67           LOAD_CONST               6 ('\x1b[0m')
+              STORE_FAST               5 (reset)
+
+ 68           LOAD_GLOBAL              2 (time)
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (index: 0)
+              CACHE                    0 (module_keys_version: 0)
+              CACHE                    0 (builtin_keys_version: 0)
+              LOAD_ATTR                4 (strftime)
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (version: 0)
+              CACHE                    0
+              CACHE                    0 (keys_version: 0)
+              CACHE                    0
+              CACHE                    0 (descr: 0)
+              CACHE                    0
+              CACHE                    0
+              CACHE                    0
+              PUSH_NULL
+              LOAD_CONST               7 ('%H:%M:%S')
+              CALL                     1
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (func_version: 0)
+              CACHE                    0
+              STORE_FAST               6 (ts)
+
+ 69           LOAD_GLOBAL              7 (print + NULL)
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (index: 0)
+              CACHE                    0 (module_keys_version: 0)
+              CACHE                    0 (builtin_keys_version: 0)
+              LOAD_CONST               8 ('\x1b[1;90m[')
+              LOAD_FAST_BORROW         6 (ts)
+              FORMAT_SIMPLE
+              LOAD_CONST               9 (']')
+              LOAD_FAST_BORROW         5 (reset)
+              FORMAT_SIMPLE
+              LOAD_CONST              10 (' ')
+              LOAD_FAST_BORROW         3 (color)
+              FORMAT_SIMPLE
+              LOAD_FAST_BORROW         4 (icon)
+              FORMAT_SIMPLE
+              LOAD_CONST              10 (' ')
+              LOAD_FAST_BORROW         0 (level)
+              LOAD_CONST              11 ('<5')
+              FORMAT_WITH_SPEC
+              LOAD_FAST_BORROW         5 (reset)
+              FORMAT_SIMPLE
+              LOAD_CONST              12 (' │ ')
+              LOAD_FAST_BORROW         1 (message)
+              FORMAT_SIMPLE
+              BUILD_STRING            12
+              CALL                     1
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (func_version: 0)
+              CACHE                    0
+              POP_TOP
+              LOAD_CONST              13 (None)
+              RETURN_VALUE
+
+
+================================================================================
+Code object: <module>.print_banner
+Arguments: ()
+Local variables: 
+Global/name references: os, system, print, render, center
+
+Constants:
+  'NORIX TCP banner + short info'
+  'clear'
+  'NORIX'
+  'red'
+  'white'
+  'center'
+  ('colors', 'align')
+  'TCP'
+  'cyan'
+  '\x1b[1;35m'
+  '\x1b[0m'
+  '\x1b[1;33m'
+  'NORIX TCP TCP  •  PREMIUM'
+  '\x1b[1;37m'
+  'EVO  •  TEAM  •  MATCH  •  ONLINE'
+  '\x1b[1;36m'
+  '© NORIX TCP PREMIUM'
+  None
+  '════════════════════════════════════════════════════════════'
+
+Disassembly:
+
+ 72           RESUME                   0
+
+ 74           LOAD_GLOBAL              0 (os)
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (index: 0)
+              CACHE                    0 (module_keys_version: 0)
+              CACHE                    0 (builtin_keys_version: 0)
+              LOAD_ATTR                2 (system)
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (version: 0)
+              CACHE                    0
+              CACHE                    0 (keys_version: 0)
+              CACHE                    0
+              CACHE                    0 (descr: 0)
+              CACHE                    0
+              CACHE                    0
+              CACHE                    0
+              PUSH_NULL
+              LOAD_CONST               1 ('clear')
+              CALL                     1
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (func_version: 0)
+              CACHE                    0
+              POP_TOP
+
+ 75           LOAD_GLOBAL              5 (print + NULL)
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (index: 0)
+              CACHE                    0 (module_keys_version: 0)
+              CACHE                    0 (builtin_keys_version: 0)
+              CALL                     0
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (func_version: 0)
+              CACHE                    0
+              POP_TOP
+
+ 76           LOAD_GLOBAL              5 (print + NULL)
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (index: 0)
+              CACHE                    0 (module_keys_version: 0)
+              CACHE                    0 (builtin_keys_version: 0)
+              LOAD_GLOBAL              7 (render + NULL)
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (index: 0)
+              CACHE                    0 (module_keys_version: 0)
+              CACHE                    0 (builtin_keys_version: 0)
+              LOAD_CONST               2 ('NORIX')
+              LOAD_CONST               3 ('red')
+              LOAD_CONST               4 ('white')
+              BUILD_LIST               2
+              LOAD_CONST               5 ('center')
+              LOAD_CONST               6 (('colors', 'align'))
+              CALL_KW                  3
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (func_version: 0)
+              CACHE                    0
+              CALL                     1
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (func_version: 0)
+              CACHE                    0
+              POP_TOP
+
+ 77           LOAD_GLOBAL              5 (print + NULL)
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (index: 0)
+              CACHE                    0 (module_keys_version: 0)
+              CACHE                    0 (builtin_keys_version: 0)
+              LOAD_GLOBAL              7 (render + NULL)
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (index: 0)
+              CACHE                    0 (module_keys_version: 0)
+              CACHE                    0 (builtin_keys_version: 0)
+              LOAD_CONST               7 ('TCP')
+              LOAD_CONST               8 ('cyan')
+              LOAD_CONST               4 ('white')
+              BUILD_LIST               2
+              LOAD_CONST               5 ('center')
+              LOAD_CONST               6 (('colors', 'align'))
+              CALL_KW                  3
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (func_version: 0)
+              CACHE                    0
+              CALL                     1
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (func_version: 0)
+              CACHE                    0
+              POP_TOP
+
+ 78           LOAD_GLOBAL              5 (print + NULL)
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (index: 0)
+              CACHE                    0 (module_keys_version: 0)
+              CACHE                    0 (builtin_keys_version: 0)
+              CALL                     0
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (func_version: 0)
+              CACHE                    0
+              POP_TOP
+
+ 79           LOAD_GLOBAL              5 (print + NULL)
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (index: 0)
+              CACHE                    0 (module_keys_version: 0)
+              CACHE                    0 (builtin_keys_version: 0)
+              LOAD_CONST               9 ('\x1b[1;35m')
+              LOAD_CONST              18 ('════════════════════════════════════════════════════════════')
+              FORMAT_SIMPLE
+              LOAD_CONST              10 ('\x1b[0m')
+              BUILD_STRING             3
+              CALL                     1
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (func_version: 0)
+              CACHE                    0
+              POP_TOP
+
+ 80           LOAD_GLOBAL              5 (print + NULL)
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (index: 0)
+              CACHE                    0 (module_keys_version: 0)
+              CACHE                    0 (builtin_keys_version: 0)
+              LOAD_CONST              11 ('\x1b[1;33m')
+              LOAD_CONST              12 ('NORIX TCP TCP  •  PREMIUM')
+              LOAD_ATTR                9 (center + NULL|self)
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (version: 0)
+              CACHE                    0
+              CACHE                    0 (keys_version: 0)
+              CACHE                    0
+              CACHE                    0 (descr: 0)
+              CACHE                    0
+              CACHE                    0
+              CACHE                    0
+              LOAD_SMALL_INT          60
+              CALL                     1
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (func_version: 0)
+              CACHE                    0
+              FORMAT_SIMPLE
+              LOAD_CONST              10 ('\x1b[0m')
+              BUILD_STRING             3
+              CALL                     1
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (func_version: 0)
+              CACHE                    0
+              POP_TOP
+
+ 81           LOAD_GLOBAL              5 (print + NULL)
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (index: 0)
+              CACHE                    0 (module_keys_version: 0)
+              CACHE                    0 (builtin_keys_version: 0)
+              LOAD_CONST               9 ('\x1b[1;35m')
+              LOAD_CONST              18 ('════════════════════════════════════════════════════════════')
+              FORMAT_SIMPLE
+              LOAD_CONST              10 ('\x1b[0m')
+              BUILD_STRING             3
+              CALL                     1
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (func_version: 0)
+              CACHE                    0
+              POP_TOP
+
+ 82           LOAD_GLOBAL              5 (print + NULL)
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (index: 0)
+              CACHE                    0 (module_keys_version: 0)
+              CACHE                    0 (builtin_keys_version: 0)
+              LOAD_CONST              13 ('\x1b[1;37m')
+              LOAD_CONST              14 ('EVO  •  TEAM  •  MATCH  •  ONLINE')
+              LOAD_ATTR                9 (center + NULL|self)
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (version: 0)
+              CACHE                    0
+              CACHE                    0 (keys_version: 0)
+              CACHE                    0
+              CACHE                    0 (descr: 0)
+              CACHE                    0
+              CACHE                    0
+              CACHE                    0
+              LOAD_SMALL_INT          60
+              CALL                     1
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (func_version: 0)
+              CACHE                    0
+              FORMAT_SIMPLE
+              LOAD_CONST              10 ('\x1b[0m')
+              BUILD_STRING             3
+              CALL                     1
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (func_version: 0)
+              CACHE                    0
+              POP_TOP
+
+ 83           LOAD_GLOBAL              5 (print + NULL)
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (index: 0)
+              CACHE                    0 (module_keys_version: 0)
+              CACHE                    0 (builtin_keys_version: 0)
+              LOAD_CONST               9 ('\x1b[1;35m')
+              LOAD_CONST              18 ('════════════════════════════════════════════════════════════')
+              FORMAT_SIMPLE
+              LOAD_CONST              10 ('\x1b[0m')
+              BUILD_STRING             3
+              CALL                     1
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (func_version: 0)
+              CACHE                    0
+              POP_TOP
+
+ 84           LOAD_GLOBAL              5 (print + NULL)
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (index: 0)
+              CACHE                    0 (module_keys_version: 0)
+              CACHE                    0 (builtin_keys_version: 0)
+              LOAD_CONST              15 ('\x1b[1;36m')
+              LOAD_CONST              16 ('© NORIX TCP PREMIUM')
+              LOAD_ATTR                9 (center + NULL|self)
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (version: 0)
+              CACHE                    0
+              CACHE                    0 (keys_version: 0)
+              CACHE                    0
+              CACHE                    0 (descr: 0)
+              CACHE                    0
+              CACHE                    0
+              CACHE                    0
+              LOAD_SMALL_INT          60
+              CALL                     1
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (func_version: 0)
+              CACHE                    0
+              FORMAT_SIMPLE
+              LOAD_CONST              10 ('\x1b[0m')
+              BUILD_STRING             3
+              CALL                     1
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (func_version: 0)
+              CACHE                    0
+              POP_TOP
+
+ 85           LOAD_GLOBAL              5 (print + NULL)
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (index: 0)
+              CACHE                    0 (module_keys_version: 0)
+              CACHE                    0 (builtin_keys_version: 0)
+              LOAD_CONST               9 ('\x1b[1;35m')
+              LOAD_CONST              18 ('════════════════════════════════════════════════════════════')
+              FORMAT_SIMPLE
+              LOAD_CONST              10 ('\x1b[0m')
+              BUILD_STRING             3
+              CALL                     1
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (func_version: 0)
+              CACHE                    0
+              POP_TOP
+
+ 86           LOAD_GLOBAL              5 (print + NULL)
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (index: 0)
+              CACHE                    0 (module_keys_version: 0)
+              CACHE                    0 (builtin_keys_version: 0)
+              LOAD_CONST               9 ('\x1b[1;35m')
+              LOAD_CONST              18 ('════════════════════════════════════════════════════════════')
+              FORMAT_SIMPLE
+              LOAD_CONST              10 ('\x1b[0m')
+              BUILD_STRING             3
+              CALL                     1
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (func_version: 0)
+              CACHE                    0
+              POP_TOP
+
+ 87           LOAD_GLOBAL              5 (print + NULL)
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (index: 0)
+              CACHE                    0 (module_keys_version: 0)
+              CACHE                    0 (builtin_keys_version: 0)
+              CALL                     0
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (func_version: 0)
+              CACHE                    0
+              POP_TOP
+              LOAD_CONST              17 (None)
+              RETURN_VALUE
+
+
+================================================================================
+Code object: <module>.run_all
+Arguments: ()
+Local variables: sessions, s_
+Global/name references: print_banner, sessions_mod, load_sessions, log, join, keys, DEFAULT_REGION, print, asyncio, gather, values, run_forever
+
+Constants:
+  'INFO'
+  'Servers loaded : '
+  ', '
+  'Default server : '
+  None
+
+Disassembly:
+
+  90            RETURN_GENERATOR
+                POP_TOP
+        L1:     RESUME                   0
+
+  91            LOAD_GLOBAL              1 (print_banner + NULL)
+                CACHE                    0 (counter: 0)
+                CACHE                    0 (index: 0)
+                CACHE                    0 (module_keys_version: 0)
+                CACHE                    0 (builtin_keys_version: 0)
+                CALL                     0
+                CACHE                    0 (counter: 0)
+                CACHE                    0 (func_version: 0)
+                CACHE                    0
+                POP_TOP
+
+  92            LOAD_GLOBAL              2 (sessions_mod)
+                CACHE                    0 (counter: 0)
+                CACHE                    0 (index: 0)
+                CACHE                    0 (module_keys_version: 0)
+                CACHE                    0 (builtin_keys_version: 0)
+                LOAD_ATTR                4 (load_sessions)
+                CACHE                    0 (counter: 0)
+                CACHE                    0 (version: 0)
+                CACHE                    0
+                CACHE                    0 (keys_version: 0)
+                CACHE                    0
+                CACHE                    0 (descr: 0)
+                CACHE                    0
+                CACHE                    0
+                CACHE                    0
+                PUSH_NULL
+                CALL                     0
+                CACHE                    0 (counter: 0)
+                CACHE                    0 (func_version: 0)
+                CACHE                    0
+                STORE_FAST               0 (sessions)
+
+  93            LOAD_GLOBAL              7 (log + NULL)
+                CACHE                    0 (counter: 0)
+                CACHE                    0 (index: 0)
+                CACHE                    0 (module_keys_version: 0)
+                CACHE                    0 (builtin_keys_version: 0)
+                LOAD_CONST               0 ('INFO')
+                LOAD_CONST               1 ('Servers loaded : ')
+                LOAD_CONST               2 (', ')
+                LOAD_ATTR                9 (join + NULL|self)
+                CACHE                    0 (counter: 0)
+                CACHE                    0 (version: 0)
+                CACHE                    0
+                CACHE                    0 (keys_version: 0)
+                CACHE                    0
+                CACHE                    0 (descr: 0)
+                CACHE                    0
+                CACHE                    0
+                CACHE                    0
+                LOAD_FAST_BORROW         0 (sessions)
+                LOAD_ATTR               11 (keys + NULL|self)
+                CACHE                    0 (counter: 0)
+                CACHE                    0 (version: 0)
+                CACHE                    0
+                CACHE                    0 (keys_version: 0)
+                CACHE                    0
+                CACHE                    0 (descr: 0)
+                CACHE                    0
+                CACHE                    0
+                CACHE                    0
+                CALL                     0
+                CACHE                    0 (counter: 0)
+                CACHE                    0 (func_version: 0)
+                CACHE                    0
+                CALL                     1
+                CACHE                    0 (counter: 0)
+                CACHE                    0 (func_version: 0)
+                CACHE                    0
+                BINARY_OP                0 (+)
+                CACHE                    0 (counter: 0)
+                CACHE                    0 (descr: 0)
+                CACHE                    0
+                CACHE                    0
+                CACHE                    0
+                CALL                     2
+                CACHE                    0 (counter: 0)
+                CACHE                    0 (func_version: 0)
+                CACHE                    0
+                POP_TOP
+
+  94            LOAD_GLOBAL              7 (log + NULL)
+                CACHE                    0 (counter: 0)
+                CACHE                    0 (index: 0)
+                CACHE                    0 (module_keys_version: 0)
+                CACHE                    0 (builtin_keys_version: 0)
+                LOAD_CONST               0 ('INFO')
+                LOAD_CONST               3 ('Default server : ')
+                LOAD_GLOBAL              2 (sessions_mod)
+                CACHE                    0 (counter: 0)
+                CACHE                    0 (index: 0)
+                CACHE                    0 (module_keys_version: 0)
+                CACHE                    0 (builtin_keys_version: 0)
+                LOAD_ATTR               12 (DEFAULT_REGION)
+                CACHE                    0 (counter: 0)
+                CACHE                    0 (version: 0)
+                CACHE                    0
+                CACHE                    0 (keys_version: 0)
+                CACHE                    0
+                CACHE                    0 (descr: 0)
+                CACHE                    0
+                CACHE                    0
+                CACHE                    0
+                FORMAT_SIMPLE
+                BUILD_STRING             2
+                CALL                     2
+                CACHE                    0 (counter: 0)
+                CACHE                    0 (func_version: 0)
+                CACHE                    0
+                POP_TOP
+
+  95            LOAD_GLOBAL             15 (print + NULL)
+                CACHE                    0 (counter: 0)
+                CACHE                    0 (index: 0)
+                CACHE                    0 (module_keys_version: 0)
+                CACHE                    0 (builtin_keys_version: 0)
+                CALL                     0
+                CACHE                    0 (counter: 0)
+                CACHE                    0 (func_version: 0)
+                CACHE                    0
+                POP_TOP
+
+  96            LOAD_GLOBAL             16 (asyncio)
+                CACHE                    0 (counter: 0)
+                CACHE                    0 (index: 0)
+                CACHE                    0 (module_keys_version: 0)
+                CACHE                    0 (builtin_keys_version: 0)
+                LOAD_ATTR               18 (gather)
+                CACHE                    0 (counter: 0)
+                CACHE                    0 (version: 0)
+                CACHE                    0
+                CACHE                    0 (keys_version: 0)
+                CACHE                    0
+                CACHE                    0 (descr: 0)
+                CACHE                    0
+                CACHE                    0
+                CACHE                    0
+                PUSH_NULL
+                LOAD_FAST_BORROW         0 (sessions)
+                LOAD_ATTR               21 (values + NULL|self)
+                CACHE                    0 (counter: 0)
+                CACHE                    0 (version: 0)
+                CACHE                    0
+                CACHE                    0 (keys_version: 0)
+                CACHE                    0
+                CACHE                    0 (descr: 0)
+                CACHE                    0
+                CACHE                    0
+                CACHE                    0
+                CALL                     0
+                CACHE                    0 (counter: 0)
+                CACHE                    0 (func_version: 0)
+                CACHE                    0
+                GET_ITER
+                LOAD_FAST_AND_CLEAR      1 (s_)
+                SWAP                     2
+        L2:     BUILD_LIST               0
+                SWAP                     2
+        L3:     FOR_ITER                18 (to L4)
+                CACHE                    0 (counter: 0)
+                STORE_FAST_LOAD_FAST    17 (s_, s_)
+                LOAD_ATTR               23 (run_forever + NULL|self)
+                CACHE                    0 (counter: 0)
+                CACHE                    0 (version: 0)
+                CACHE                    0
+                CACHE                    0 (keys_version: 0)
+                CACHE                    0
+                CACHE                    0 (descr: 0)
+                CACHE                    0
+                CACHE                    0
+                CACHE                    0
+                CALL                     0
+                CACHE                    0 (counter: 0)
+                CACHE                    0 (func_version: 0)
+                CACHE                    0
+                LIST_APPEND              2
+                JUMP_BACKWARD           20 (to L3)
+                CACHE                    0 (counter: 0)
+        L4:     END_FOR
+                POP_ITER
+        L5:     SWAP                     2
+                STORE_FAST               1 (s_)
+                PUSH_NULL
+                CALL_FUNCTION_EX
+                GET_AWAITABLE            0
+                LOAD_CONST               4 (None)
+        L6:     SEND                     3 (to L9)
+                CACHE                    0 (counter: 0)
+        L7:     YIELD_VALUE              1
+        L8:     RESUME                   3
+                JUMP_BACKWARD_NO_INTERRUPT 5 (to L6)
+        L9:     END_SEND
+                POP_TOP
+                LOAD_CONST               4 (None)
+                RETURN_VALUE
+
+  --   L10:     SWAP                     2
+                POP_TOP
+
+  96            SWAP                     2
+                STORE_FAST               1 (s_)
+                RERAISE                  0
+       L11:     CLEANUP_THROW
+       L12:     JUMP_BACKWARD_NO_INTERRUPT 11 (to L9)
+
+  --   L13:     CALL_INTRINSIC_1         3 (INTRINSIC_STOPITERATION_ERROR)
+                RERAISE                  1
+ExceptionTable:
+  L1 to L2 -> L13 [0] lasti
+  L2 to L5 -> L10 [4]
+  L5 to L7 -> L13 [0] lasti
+  L7 to L8 -> L11 [2]
+  L8 to L12 -> L13 [0] lasti
+

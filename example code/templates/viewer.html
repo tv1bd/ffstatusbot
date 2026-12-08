@@ -1,0 +1,1274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DELTA Status Monitor</title>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    
+    :root {
+      --color-primary: #00d4ff;
+      --color-secondary: #ff00ff;
+      --color-accent: #ffaa00;
+      --color-dark-bg: #0a0e27;
+      --color-card-bg: #0f1629;
+      --color-border: #1a2847;
+      --color-text: #e0e0e0;
+      --color-text-light: #a0a0a0;
+      --color-success: #00ff41;
+      --color-danger: #ff1744;
+      --color-warning: #ff6f00;
+    }
+
+    body {
+      font-family: 'Roboto', sans-serif;
+      background: linear-gradient(135deg, var(--color-dark-bg) 0%, #0d1321 50%, var(--color-dark-bg) 100%);
+      background-attachment: fixed;
+      color: var(--color-text);
+      min-height: 100vh;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* Animated background grid */
+    body::before {
+      content: '';
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-image: 
+        linear-gradient(0deg, transparent 24%, rgba(0, 212, 255, 0.05) 25%, rgba(0, 212, 255, 0.05) 26%, transparent 27%, transparent 74%, rgba(0, 212, 255, 0.05) 75%, rgba(0, 212, 255, 0.05) 76%, transparent 77%, transparent),
+        linear-gradient(90deg, transparent 24%, rgba(0, 212, 255, 0.05) 25%, rgba(0, 212, 255, 0.05) 26%, transparent 27%, transparent 74%, rgba(0, 212, 255, 0.05) 75%, rgba(0, 212, 255, 0.05) 76%, transparent 77%, transparent);
+      background-size: 50px 50px;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .container {
+      position: relative;
+      z-index: 1;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+
+    /* Header */
+    .header {
+      text-align: center;
+      padding: 40px 20px 20px;
+      margin-bottom: 30px;
+      border-bottom: 2px solid var(--color-primary);
+      box-shadow: 0 0 20px rgba(0, 212, 255, 0.2);
+    }
+
+    .header h1 {
+      font-family: 'Orbitron', monospace;
+      font-size: clamp(2rem, 5vw, 3.5rem);
+      font-weight: 900;
+      background: linear-gradient(90deg, var(--color-primary), var(--color-secondary), var(--color-primary));
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      animation: gradientShift 3s ease infinite;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+    }
+
+    @keyframes gradientShift {
+      0%, 100% { background-position: 0% center; }
+      50% { background-position: 100% center; }
+    }
+
+    .header p {
+      margin-top: 8px;
+      font-size: 0.9rem;
+      color: var(--color-text-light);
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    /* Navigation */
+    .nav {
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+      margin-bottom: 30px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .nav button, .nav .btn {
+      padding: 12px 24px;
+      border: 2px solid var(--color-primary);
+      border-radius: 8px;
+      background: transparent;
+      color: var(--color-primary);
+      cursor: pointer;
+      font-weight: 700;
+      font-family: 'Orbitron', monospace;
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .nav button::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(0, 212, 255, 0.3), transparent);
+      transition: left 0.3s ease;
+    }
+
+    .nav button:hover::before {
+      left: 100%;
+    }
+
+    .nav button.active {
+      background: rgba(0, 212, 255, 0.1);
+      box-shadow: 0 0 15px rgba(0, 212, 255, 0.5), inset 0 0 15px rgba(0, 212, 255, 0.1);
+      color: var(--color-primary);
+    }
+
+    .nav button:hover {
+      box-shadow: 0 0 20px rgba(0, 212, 255, 0.6);
+      transform: translateY(-2px);
+    }
+
+    .nav-search {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      flex: 0 1 auto;
+    }
+
+    .nav-search input {
+      padding: 12px 16px;
+      border: 2px solid var(--color-primary);
+      border-radius: 8px;
+      background: rgba(0, 212, 255, 0.05);
+      color: var(--color-text);
+      font-size: 0.95rem;
+      font-family: 'Roboto', sans-serif;
+      transition: all 0.3s ease;
+      min-width: 200px;
+    }
+
+    .nav-search input::placeholder {
+      color: var(--color-text-light);
+    }
+
+    .nav-search input:focus {
+      outline: none;
+      box-shadow: 0 0 20px rgba(0, 212, 255, 0.4);
+      background: rgba(0, 212, 255, 0.1);
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    /* Sections */
+    .section {
+      display: none;
+    }
+
+    .section.active {
+      display: block;
+      animation: fadeIn 0.3s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Cards */
+    .card {
+      background: linear-gradient(135deg, rgba(15, 22, 41, 0.8), rgba(26, 40, 71, 0.6));
+      border: 2px solid var(--color-border);
+      border-radius: 12px;
+      padding: 30px;
+      margin-bottom: 24px;
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(0, 212, 255, 0.1);
+      backdrop-filter: blur(10px);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--color-primary), transparent);
+    }
+
+    .section-title {
+      font-family: 'Orbitron', monospace;
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: var(--color-primary);
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      margin-bottom: 20px;
+      text-align: center;
+      position: relative;
+      padding-bottom: 15px;
+    }
+
+    .section-title::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100px;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--color-primary), transparent);
+    }
+
+    /* Grid layouts */
+    .grid {
+      display: grid;
+      gap: 20px;
+    }
+
+    .grid-2 {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .grid-3 {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    @media (max-width: 768px) {
+      .grid-2, .grid-3 {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Tiles */
+    .tile {
+      background: rgba(0, 212, 255, 0.03);
+      border: 1px solid var(--color-border);
+      border-radius: 10px;
+      padding: 20px;
+      transition: all 0.3s ease;
+      cursor: pointer;
+    }
+
+    .tile:hover {
+      border-color: var(--color-primary);
+      box-shadow: 0 0 15px rgba(0, 212, 255, 0.2);
+      transform: translateY(-2px);
+    }
+
+    .tile label {
+      display: block;
+      color: var(--color-primary);
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 8px;
+    }
+
+    .tile strong {
+      color: var(--color-text);
+      display: block;
+      font-size: 1.1rem;
+      word-break: break-word;
+    }
+
+    /* Alerts */
+    .alert {
+      display: none;
+      padding: 16px 20px;
+      border-radius: 8px;
+      margin-bottom: 20px;
+      font-weight: 700;
+      border-left: 4px solid;
+      animation: slideDown 0.3s ease;
+      word-wrap: break-word;
+      overflow-wrap: break-word;
+      word-break: break-word;
+      white-space: normal;
+    }
+
+    @keyframes slideDown {
+      from { transform: translateY(-20px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    .alert.show {
+      display: block;
+    }
+
+    .alert-success {
+      background: rgba(0, 255, 65, 0.1);
+      border-left-color: var(--color-success);
+      color: var(--color-success);
+    }
+
+    .alert-error {
+      background: rgba(255, 23, 68, 0.1);
+      border-left-color: var(--color-danger);
+      color: var(--color-danger);
+    }
+
+    .alert-info {
+      background: rgba(0, 212, 255, 0.1);
+      border-left-color: var(--color-primary);
+      color: var(--color-primary);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 24px;
+      border: 2px solid var(--color-primary);
+      border-radius: 8px;
+      background: rgba(0, 212, 255, 0.1);
+      color: var(--color-primary);
+      cursor: pointer;
+      font-weight: 700;
+      font-family: 'Orbitron', monospace;
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .btn::before {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 0;
+      height: 0;
+      border-radius: 50%;
+      background: rgba(0, 212, 255, 0.2);
+      transform: translate(-50%, -50%);
+      transition: width 0.6s, height 0.6s;
+    }
+
+    .btn:hover::before {
+      width: 300px;
+      height: 300px;
+    }
+
+    .btn:hover {
+      box-shadow: 0 0 25px rgba(0, 212, 255, 0.6);
+      transform: translateY(-2px);
+    }
+
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .btn-secondary {
+      border-color: var(--color-secondary);
+      color: var(--color-secondary);
+      background: rgba(255, 0, 255, 0.1);
+    }
+
+    .btn-secondary:hover {
+      box-shadow: 0 0 25px rgba(255, 0, 255, 0.6);
+    }
+
+    /* Status badges */
+    .status-badge {
+      display: inline-block;
+      padding: 8px 16px;
+      border-radius: 6px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      border: 1px solid currentColor;
+    }
+
+    .badge-solo { background: rgba(156, 39, 176, 0.2); color: #ce93d8; border-color: #ce93d8; }
+    .badge-insquad { background: rgba(33, 150, 243, 0.2); color: #64b5f6; border-color: #64b5f6; }
+    .badge-ingame { background: rgba(255, 152, 0, 0.2); color: #ffb74d; border-color: #ffb74d; }
+    .badge-offline { background: rgba(244, 67, 54, 0.2); color: #ef5350; border-color: #ef5350; }
+    .badge-matchmaking { background: rgba(0, 188, 212, 0.2); color: #4dd0e1; border-color: #4dd0e1; }
+    .badge-in_room { background: rgba(76, 175, 80, 0.2); color: #81c784; border-color: #81c784; }
+    .badge-social_island { background: rgba(0, 150, 136, 0.2); color: #4db6ac; border-color: #4db6ac; }
+    .badge-unknown { background: rgba(150, 150, 150, 0.2); color: #bdbdbd; border-color: #bdbdbd; }
+
+    /* UID Cards */
+    .uid-cards {
+      display: grid;
+      gap: 20px;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      margin-top: 20px;
+    }
+
+    .uid-card {
+      background: linear-gradient(135deg, rgba(15, 22, 41, 0.9), rgba(26, 40, 71, 0.7));
+      border: 2px solid var(--color-border);
+      border-radius: 12px;
+      padding: 24px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(0, 212, 255, 0.1);
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+      cursor: move;
+    }
+
+    .uid-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, var(--color-primary), transparent);
+    }
+
+    .uid-card:hover {
+      border-color: var(--color-primary);
+      box-shadow: 0 15px 40px rgba(0, 212, 255, 0.3), inset 0 1px 0 rgba(0, 212, 255, 0.2);
+      transform: translateY(-5px);
+    }
+
+    .uid-card[draggable="true"]:active {
+      opacity: 0.6;
+      box-shadow: 0 20px 50px rgba(0, 212, 255, 0.5);
+    }
+
+    .uid-card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+
+    .uid-card-header strong {
+      font-size: 1.15rem;
+      color: var(--color-primary);
+    }
+
+    .uid-card-subtitle {
+      color: var(--color-text-light);
+      font-size: 0.9rem;
+      margin-top: 4px;
+    }
+
+    .uid-card-meta {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .uid-card-meta-item {
+      background: rgba(0, 212, 255, 0.05);
+      border: 1px solid var(--color-border);
+      border-radius: 8px;
+      padding: 12px;
+    }
+
+    .uid-card-meta-item label {
+      display: block;
+      color: var(--color-primary);
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 6px;
+    }
+
+    .uid-card-meta-item span {
+      color: var(--color-text);
+      font-size: 0.95rem;
+      font-weight: 700;
+    }
+
+    .uid-card-body {
+      display: grid;
+      gap: 12px;
+      border-top: 1px solid var(--color-border);
+      padding-top: 12px;
+    }
+
+    .uid-card-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .uid-card-row label {
+      color: var(--color-primary);
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      min-width: fit-content;
+    }
+
+    .uid-card-row span {
+      color: var(--color-text);
+      font-size: 0.95rem;
+      text-align: right;
+    }
+
+    /* Input groups */
+    .input-group {
+      margin-bottom: 20px;
+    }
+
+    .input-group label {
+      display: block;
+      margin-bottom: 10px;
+      color: var(--color-primary);
+      font-size: 0.9rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .input-group input, .input-group select, .input-group textarea {
+      width: 100%;
+      padding: 12px 16px;
+      border: 2px solid var(--color-border);
+      border-radius: 8px;
+      background: rgba(0, 212, 255, 0.03);
+      color: var(--color-text);
+      font-size: 1rem;
+      font-family: 'Roboto', sans-serif;
+      transition: all 0.3s ease;
+    }
+
+    .input-group input:focus, .input-group select:focus, .input-group textarea:focus {
+      outline: none;
+      border-color: var(--color-primary);
+      background: rgba(0, 212, 255, 0.1);
+      box-shadow: 0 0 15px rgba(0, 212, 255, 0.2);
+    }
+
+    /* Empty state */
+    .watchlist-empty {
+      text-align: center;
+      padding: 40px 20px;
+      color: var(--color-text-light);
+      font-size: 1.1rem;
+    }
+
+    /* Footer */
+    .footer {
+      text-align: center;
+      padding: 30px 20px;
+      margin-top: 40px;
+      border-top: 2px solid var(--color-border);
+      color: var(--color-text-light);
+      font-size: 0.9rem;
+    }
+
+    .footer a {
+      color: var(--color-primary);
+      text-decoration: none;
+      font-weight: 700;
+      transition: all 0.3s ease;
+    }
+
+    .footer a:hover {
+      color: var(--color-secondary);
+      text-shadow: 0 0 10px rgba(0, 212, 255, 0.5);
+    }
+
+    /* Login Modal */
+    .modal {
+      display: none;
+      position: fixed;
+      z-index: 1000;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0, 0, 0, 0.7);
+      backdrop-filter: blur(5px);
+    }
+
+    .modal.show {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .modal-content {
+      background: linear-gradient(135deg, rgba(15, 22, 41, 0.95), rgba(26, 40, 71, 0.85));
+      border: 2px solid var(--color-primary);
+      border-radius: 12px;
+      padding: 40px;
+      max-width: 400px;
+      width: 90%;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.7), 0 0 40px rgba(0, 212, 255, 0.3);
+      animation: slideUp 0.3s ease;
+    }
+
+    @keyframes slideUp {
+      from { transform: translateY(50px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    .modal-header {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+
+    .modal-header h2 {
+      font-family: 'Orbitron', monospace;
+      color: var(--color-primary);
+      font-size: 1.8rem;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      background: none;
+      border: none;
+      color: var(--color-primary);
+      font-size: 2rem;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .modal-close:hover {
+      color: var(--color-secondary);
+    }
+
+    .admin-link {
+      text-align: center;
+      margin-top: 20px;
+    }
+
+    .admin-link a {
+      color: var(--color-secondary);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.9rem;
+      transition: all 0.3s ease;
+    }
+
+    .admin-link a:hover {
+      color: var(--color-primary);
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .container { padding: 15px; }
+      .card { padding: 20px; }
+      .header { padding: 30px 15px 15px; }
+      .uid-cards { grid-template-columns: 1fr; }
+      .nav { flex-direction: column; }
+      .nav button { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h1>MONITOR</h1>
+      <p>Player Status Tracking System</p>
+    </div>
+
+    <div class="nav">
+      <button class="active" data-section="home">Home</button>
+      <button data-section="about">About</button>
+      <button data-section="credits">🙏 Credits</button>
+      <button data-section="contact">Contact</button>
+      <div class="nav-search">
+        <label for="targetUid" class="sr-only">Player UID</label>
+        <input type="text" id="targetUid" placeholder="Enter Player UID">
+        <button class="btn" id="checkBtn" onclick="checkStatus()">🔍 Check</button>
+      </div>
+      <button class="btn btn-secondary" onclick="openLoginModal()">🔐 Admin Access</button>
+    </div>
+
+    <div id="alert" class="alert"></div>
+
+    <!-- Home Section -->
+    <div id="home" class="section active">
+      <div class="card">
+        <div class="section-title">Live Watchlist</div>
+
+        <div class="card" style="margin-top: 20px;">
+          <div class="section-title" style="font-size: 1.3rem; margin-bottom: 15px;">Search & Filter</div>
+          <div class="grid grid-2">
+            <div class="input-group">
+              <label>Filter Status</label>
+              <select id="statusFilter">
+                <option value="all">All Statuses</option>
+                <option value="solo">Solo</option>
+                <option value="insquad">In Squad</option>
+                <option value="ingame">In Game</option>
+                <option value="matchmaking">Matchmaking</option>
+                <option value="in_room">In Room</option>
+                <option value="social_island">Social Island</option>
+                <option value="offline">Offline</option>
+              </select>
+            </div>
+            <div class="input-group">
+              <label>Search UID / Alias</label>
+              <input type="text" id="watchlistSearch" placeholder="Search...">
+            </div>
+          </div>
+          <button class="btn" onclick="fetchWatchlist()" style="margin-top: 15px; width: 100%;">⚡ Refresh Data</button>
+        </div>
+
+        <div id="matchmakingAlert" class="alert alert-info" style="margin-top: 20px; display: none;"></div>
+        
+        <!-- Matchmaking Section -->
+        <div id="matchmakingSection" style="margin-top: 20px; display: none;">
+          <div class="section-title" style="font-size: 1.3rem; margin-bottom: 15px; color: #4dd0e1;">🎮 In Matchmaking</div>
+          <div id="matchmakingCards" class="uid-cards"></div>
+        </div>
+        
+        <div id="statusCard" class="card" style="margin-top: 20px; display: none;"></div>
+        <div id="watchlistTableWrapper" style="margin-top: 20px;">
+          <div class="watchlist-empty">🔄 Loading watchlist... Add UIDs from Admin to see live status.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- About Section -->
+    <div id="about" class="section">
+      <div class="card">
+        <div class="section-title">About</div>
+        <p style="line-height: 1.8; color: var(--color-text); margin-bottom: 20px;">
+          DELTA Status Monitor is a real-time player tracking system designed for competitive gaming environments. 
+          Track player statuses, squad compositions, and device information with live updates.
+        </p>
+        <div class="grid grid-2">
+          <div class="tile">
+            <label>⚡ Real-time</label>
+            <strong>Live Status Updates</strong>
+          </div>
+          <div class="tile">
+            <label>🎯 Search</label>
+            <strong>Instant UID Lookup</strong>
+          </div>
+          <div class="tile">
+            <label>📊 Filter</label>
+            <strong>Advanced Filtering</strong>
+          </div>
+          <div class="tile">
+            <label>🔒 Secure</label>
+            <strong>Admin Protected</strong>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Credits Section -->
+    <div id="credits" class="section">
+      <div class="card">
+        <div class="section-title">🙏 Project Credits</div>
+        <p style="line-height: 1.8; color: var(--color-text); margin-bottom: 20px;">
+          This entire project is the brainchild of <strong>Delta Bhai YT</strong> - concept, design, and complete vision.
+        </p>
+        <div class="grid grid-2">
+          <div class="tile" style="border-color: var(--color-secondary); background: rgba(255, 0, 255, 0.1); grid-column: 1 / -1;">
+            <label style="color: var(--color-secondary); font-size: 1rem;">👑 Project Lead & Concept</label>
+            <strong style="color: var(--color-secondary); font-size: 1.3rem;">Delta Bhai YT</strong>
+            <p style="margin-top: 12px; font-size: 0.9rem; color: var(--color-text); line-height: 1.6;">
+              Complete concept, design, guidance, and vision that shaped this entire project from the ground up.
+            </p>
+          </div>
+          <div class="tile">
+            <label>⚙️ Development</label>
+            <strong>DELTA</strong>
+            <p style="margin-top: 8px; font-size: 0.85rem; color: var(--color-text-light); line-height: 1.4;">
+              Implementation & technical architecture
+            </p>
+          </div>
+          <div class="tile">
+            <label>🔧 DELTA Team</label>
+            <strong>Support & Maintenance</strong>
+            <p style="margin-top: 8px; font-size: 0.85rem; color: var(--color-text-light); line-height: 1.4;">
+              Ongoing development & system management
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Contact Section -->
+    <div id="contact" class="section">
+      <div class="card">
+        <div class="section-title">Contact</div>
+        <p style="line-height: 1.8; color: var(--color-text); margin-bottom: 20px;">
+          For questions, feature requests, or technical support, reach out to the development team.
+        </p>
+        <div class="grid grid-2">
+          <div class="tile">
+            <label>📧 Email</label>
+            <strong>support@DELTA.com</strong>
+          </div>
+          <div class="tile">
+            <label>💬 Telegram</label>
+            <strong>@deltabhaiyt</strong>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer">
+      <p style="font-size: 1.1rem; color: var(--color-secondary); margin-bottom: 8px; font-weight: 900;">🙏 Delta Bhai YT 🙏</p>
+      <p>DELTA Status Monitor • Developed with ❤️</p>
+      <p style="margin-top: 8px; font-size: 0.8rem; color: var(--color-text-light);">Project by <strong>Delta Bhai YT</strong></p>
+    </div>
+  </div>
+
+  <!-- Login Modal -->
+  <div id="loginModal" class="modal">
+    <div class="modal-content">
+      <button class="modal-close" onclick="closeLoginModal()">✕</button>
+      <div class="modal-header">
+        <h2>Admin Access</h2>
+      </div>
+      <div class="input-group">
+        <label>Password</label>
+        <input type="password" id="adminPassword" placeholder="Enter admin password" onkeypress="if(event.key==='Enter') verifyAdmin()">
+      </div>
+      <button class="btn" onclick="verifyAdmin()" style="width: 100%; margin-top: 20px;">🔓 Unlock Admin</button>
+      <div class="admin-link">
+        <p style="color: var(--color-text-light); font-size: 0.85rem; margin-top: 15px;">
+          Admin credentials required to access the management panel.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Section Navigation
+    const sections = document.querySelectorAll('.section');
+    const buttons = document.querySelectorAll('.nav button[data-section]');
+
+    buttons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const sectionName = btn.dataset.section;
+        sections.forEach(sec => sec.classList.remove('active'));
+        buttons.forEach(b => b.classList.remove('active'));
+        document.getElementById(sectionName).classList.add('active');
+        btn.classList.add('active');
+      });
+    });
+
+    // Alert System
+    function showAlert(message, type = 'info') {
+      const el = document.getElementById('alert');
+      el.className = `alert alert-${type} show`;
+      el.textContent = message;
+      clearTimeout(el._timer);
+      el._timer = setTimeout(() => el.classList.remove('show'), 5000);
+    }
+
+    // Login Modal
+    function openLoginModal() {
+      document.getElementById('loginModal').classList.add('show');
+      document.getElementById('adminPassword').focus();
+    }
+
+    function closeLoginModal() {
+      document.getElementById('loginModal').classList.remove('show');
+      document.getElementById('adminPassword').value = '';
+    }
+
+    function verifyAdmin() {
+      const password = document.getElementById('adminPassword').value.trim();
+      if (!password) {
+        showAlert('Enter password', 'error');
+        return;
+      }
+      // Verify password (you should hash this server-side)
+      fetch('/api/verify_admin', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ password })
+      })
+      .then(res => res.json())
+      .then(data => {
+        if (data.success) {
+          closeLoginModal();
+          window.location.href = '/admin';
+        } else {
+          showAlert('Invalid password', 'error');
+        }
+      })
+      .catch(err => showAlert('Error: ' + err.message, 'error'));
+    }
+
+    // Fetch Watchlist
+    async function fetchWatchlist() {
+      try {
+        const res = await fetch('/api/watchlist');
+        const data = await res.json();
+        if (!data.success) {
+          showAlert('Failed to load watchlist', 'error');
+          return;
+        }
+        renderWatchlist(data.watchlist, data.statuses);
+      } catch (err) {
+        showAlert('Watchlist error: ' + err.message, 'error');
+      }
+    }
+
+    const _lastRendered = {};
+
+    function buildCardHTML(item, status) {
+      const aliasLabel = item.alias || item.uid;
+      const detailsLabel = item.alias ? item.uid : '—';
+      const displayStatus = (status.status || 'unknown') === 'unknown' ? 'offline' : status.status;
+      const statusClean = displayStatus.replace(/_/g, ' ').toUpperCase();
+      const mode = status.mode || 'Unknown';
+      const squadInfo = status.squad_count ? `${status.squad_count} / ${status.squad_max || '?'}` : '—';
+      const playingTime = status.playing_time ? `${status.playing_time.minutes}m ${status.playing_time.seconds}s` : '—';
+      const squadOwnerUid = status.squad_owner ? status.squad_owner : '—';
+
+      return `
+        <div class="uid-card-header">
+          <div>
+            <strong>${aliasLabel}</strong>
+            <div class="uid-card-subtitle">${detailsLabel}</div>
+          </div>
+          <span class="status-badge badge-${displayStatus}">${statusClean}</span>
+        </div>
+        <div class="uid-card-meta">
+          <div class="uid-card-meta-item"><label>Status</label><span>${statusClean}</span></div>
+          <div class="uid-card-meta-item"><label>Mode</label><span>${mode}</span></div>
+          <div class="uid-card-meta-item"><label>Squad</label><span>${squadInfo}</span></div>
+          
+        </div>
+        <div class="uid-card-body">
+          <div class="uid-card-row"><label>Tags</label><span>${item.tags || '—'}</span></div>
+          <div class="uid-card-row"><label>Play Time</label><span>${playingTime}</span></div>
+          <div class="uid-card-row"><label>Squad Owner UID</label><span>${squadOwnerUid}</span></div>
+        </div>
+      `;
+    }
+
+    function cardStateKey(item, status) {
+      return `${status.status}|${status.mode}|${status.squad_count}|${status.squad_max}|${status.squad_owner}|${status.updated_at}`;
+    }
+
+    // Status priority for sorting: lower number = higher priority (appears first)
+    function getStatusPriority(status) {
+      const statusMap = {
+        'matchmaking': 1,  // Matchmaking - FIRST
+        'insquad': 2,      // In squad
+        'solo': 3,         // Solo
+        'ingame': 4,       // In game
+        'in_room': 5,      // In room
+        'social_island': 6, // Social island
+        'offline': 7,      // Offline
+        'unknown': 8,      // Unknown - LAST (displays as offline)
+      };
+      return statusMap[status] || 999;
+    }
+
+    function renderWatchlist(list, statuses) {
+      const filter = document.getElementById('statusFilter').value;
+      const searchTerm = document.getElementById('watchlistSearch').value.trim().toLowerCase();
+      const wrapper = document.getElementById('watchlistTableWrapper');
+
+      const visible = [];
+      const matchmaking = [];
+      
+      list.forEach(item => {
+        const status = statuses[item.uid] || { status: 'unknown', mode: 'Unknown', updated_at: null };
+        
+        // Separate matchmaking from others
+        if (status.status === 'matchmaking') {
+          if (filter === 'all' || filter === 'matchmaking') {
+            const searchText = `${item.uid} ${item.alias || ''} ${item.tags || ''}`.toLowerCase();
+            if (!searchTerm || searchText.includes(searchTerm)) {
+              matchmaking.push({ item, status });
+            }
+          }
+        } else {
+          if (filter !== 'all' && status.status !== filter) return;
+          const searchText = `${item.uid} ${item.alias || ''} ${item.tags || ''}`.toLowerCase();
+          if (searchTerm && !searchText.includes(searchTerm)) return;
+          visible.push({ item, status });
+        }
+      });
+
+      // Render matchmaking section
+      const matchmakingSection = document.getElementById('matchmakingSection');
+      const matchmakingContainer = document.getElementById('matchmakingCards');
+      
+      if (matchmaking.length > 0) {
+        matchmakingSection.style.display = 'block';
+        renderCardContainer(matchmakingContainer, matchmaking);
+      } else {
+        matchmakingSection.style.display = 'none';
+      }
+
+      // Render other statuses
+      if (!visible.length && !matchmaking.length) {
+        wrapper.innerHTML = '<div class="watchlist-empty">No watchlist entries match the current filter.</div>';
+        Object.keys(_lastRendered).forEach(k => delete _lastRendered[k]);
+        return;
+      }
+
+      // Sort by status priority: group first, offline last
+      visible.sort((a, b) => {
+        const priorityA = getStatusPriority(a.status.status);
+        const priorityB = getStatusPriority(b.status.status);
+        return priorityA - priorityB;
+      });
+
+      let container = wrapper.querySelector('.uid-cards');
+      if (!container) {
+        wrapper.innerHTML = '<div class="uid-cards"></div>';
+        container = wrapper.querySelector('.uid-cards');
+      }
+
+      renderCardContainer(container, visible);
+    }
+
+    function renderCardContainer(container, items) {
+      const existingCards = {};
+      container.querySelectorAll('.uid-card[data-uid]').forEach(el => {
+        existingCards[el.dataset.uid] = el;
+      });
+
+      const visibleUids = new Set(items.map(v => v.item.uid));
+
+      Object.keys(existingCards).forEach(uid => {
+        if (!visibleUids.has(uid)) {
+          existingCards[uid].remove();
+          delete _lastRendered[uid];
+        }
+      });
+
+      items.forEach(({ item, status }, idx) => {
+        const uid = item.uid;
+        const stateKey = cardStateKey(item, status);
+        let card = existingCards[uid];
+
+        if (!card) {
+          card = document.createElement('div');
+          card.className = 'uid-card';
+          card.dataset.uid = uid;
+          card.draggable = true;
+          card.innerHTML = buildCardHTML(item, status);
+          _lastRendered[uid] = stateKey;
+
+          // Add drag handlers
+          card.addEventListener('dragstart', handleCardDragStart);
+          card.addEventListener('dragover', handleCardDragOver);
+          card.addEventListener('drop', handleCardDrop);
+          card.addEventListener('dragend', handleCardDragEnd);
+
+          const sibling = container.children[idx];
+          if (sibling) container.insertBefore(card, sibling);
+          else container.appendChild(card);
+        } else {
+          if (_lastRendered[uid] !== stateKey) {
+            card.innerHTML = buildCardHTML(item, status);
+            _lastRendered[uid] = stateKey;
+          }
+          const sibling = container.children[idx];
+          if (sibling && sibling !== card) container.insertBefore(card, sibling);
+          else if (!sibling) container.appendChild(card);
+        }
+      });
+    }
+
+    // Drag and drop handlers for reordering
+    let draggedCard = null;
+
+    function handleCardDragStart(e) {
+      draggedCard = this;
+      this.style.opacity = '0.6';
+      e.dataTransfer.effectAllowed = 'move';
+    }
+
+    function handleCardDragOver(e) {
+      if (e.preventDefault) {
+        e.preventDefault();
+      }
+      e.dataTransfer.dropEffect = 'move';
+      
+      const container = this.parentNode;
+      if (draggedCard !== this) {
+        const allCards = Array.from(container.children);
+        const draggedIndex = allCards.indexOf(draggedCard);
+        const targetIndex = allCards.indexOf(this);
+        
+        if (draggedIndex < targetIndex) {
+          this.parentNode.insertBefore(draggedCard, this.nextSibling);
+        } else {
+          this.parentNode.insertBefore(draggedCard, this);
+        }
+      }
+      return false;
+    }
+
+    function handleCardDrop(e) {
+      if (e.stopPropagation) {
+        e.stopPropagation();
+      }
+      return false;
+    }
+
+    function handleCardDragEnd(e) {
+      draggedCard.style.opacity = '1';
+      const container = draggedCard.parentNode;
+      
+      // Save the new order to backend
+      if (container) {
+        const newOrder = Array.from(container.children)
+          .filter(card => card.classList.contains('uid-card'))
+          .map(card => card.dataset.uid);
+        
+        fetch('/api/watchlist/reorder', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ uids: newOrder })
+        })
+        .then(res => res.json())
+        .then(data => {
+          if (data.success) {
+            showAlert('Watchlist order saved', 'success');
+          } else {
+            showAlert('Failed to save order: ' + (data.error || 'Unknown error'), 'error');
+          }
+        })
+        .catch(err => showAlert('Error saving order: ' + err.message, 'error'));
+      }
+      
+      draggedCard = null;
+    }
+
+    async function checkStatus() {
+      const uid = document.getElementById('targetUid').value.trim();
+      if (!uid) {
+        showAlert('Enter a UID first', 'error');
+        return;
+      }
+      const btn = document.getElementById('checkBtn');
+      btn.disabled = true;
+      btn.textContent = '⏳ Checking...';
+      try {
+        const res = await fetch('/api/status/' + encodeURIComponent(uid));
+        const data = await res.json();
+        if (!data.success) {
+          showAlert(data.error || 'Lookup failed', 'error');
+          return;
+        }
+        renderStatus(data.data);
+        showAlert('Status loaded successfully', 'success');
+      } catch (err) {
+        showAlert('Error: ' + err.message, 'error');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = '🔍 Check';
+      }
+    }
+
+    function renderStatus(s) {
+      const safe = v => (v === undefined || v === null || v === '') ? '—' : String(v);
+      const labels = { 
+        solo: 'SOLO', insquad: 'IN SQUAD', ingame: 'IN GAME', offline: 'OFFLINE', 
+        matchmaking: 'MATCHMAKING', in_room: 'IN ROOM', social_island: 'SOCIAL ISLAND', unknown: 'OFFLINE'
+      };
+      
+      // Handle matchmaking separately - show as alert outside card
+      const matchmakingAlert = document.getElementById('matchmakingAlert');
+      if (s.status === 'matchmaking') {
+        matchmakingAlert.innerHTML = '⏳ Player is currently in MATCHMAKING - searching for a match...';
+        matchmakingAlert.style.display = 'block';
+      } else {
+        matchmakingAlert.style.display = 'none';
+      }
+      
+      const displayStatus = s.status === 'unknown' ? 'offline' : (s.status || 'offline');
+      const badgeClass = 'badge-' + displayStatus;
+      const statusLabel = labels[s.status] || 'OFFLINE';
+      const pt = s.playing_time || {};
+      const playingTime = pt.minutes || pt.seconds ? `${safe(pt.minutes)}m ${safe(pt.seconds)}s` : '—';
+      const squadInfo = s.squad_count ? `${safe(s.squad_count)} / ${safe(s.squad_max)}` : '—';
+      const squadOwnerUid = s.squad_owner ? safe(s.squad_owner) : '—';
+      
+      const tileHTML = `
+        <div class="result-grid">
+          <div class="tile"><label>Status</label><strong><span class="status-badge ${badgeClass}">${statusLabel}</span></strong></div>
+          <div class="tile"><label>Mode</label><strong>${safe(s.mode)}</strong></div>
+          <div class="tile"><label>Squad</label><strong>${squadInfo}</strong></div>
+          <div class="tile"><label>Playing Time</label><strong>${playingTime}</strong></div>
+          <div class="tile"><label>Squad Owner UID</label><strong>${squadOwnerUid}</strong></div>
+          ${s.status === 'in_room' ? `<div class="tile"><label>Room Players</label><strong>${safe(s.room_players)} / ${safe(s.room_max)}</strong></div>` : ''}
+        </div>
+      `;
+      
+      const statusCard = document.getElementById('statusCard');
+      statusCard.innerHTML = tileHTML;
+      statusCard.style.display = 'block';
+    }
+
+    // Event Listeners
+    document.getElementById('statusFilter').addEventListener('change', fetchWatchlist);
+    document.getElementById('watchlistSearch').addEventListener('input', fetchWatchlist);
+
+    let searchDebounceTimer;
+    document.getElementById('targetUid').addEventListener('keypress', e => {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        checkStatus();
+      }
+    });
+
+    document.getElementById('targetUid').addEventListener('input', () => {
+      clearTimeout(searchDebounceTimer);
+      searchDebounceTimer = setTimeout(checkStatus, 200);
+    });
+
+    // Initial Load
+    window.addEventListener('load', async () => {
+      await fetchWatchlist();
+      // Poll every 1 second for fast refresh
+      setInterval(async () => {
+        await fetchWatchlist();
+      }, 100);
+    });
+  </script>
+</body>
+</html>

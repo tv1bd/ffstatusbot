@@ -1,0 +1,6 @@
+Flask
+requests
+pycryptodome
+google-play-scraper
+urllib3
+gunicorn

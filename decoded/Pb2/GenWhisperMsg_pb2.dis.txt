@@ -1,0 +1,504 @@
+Decoded report for: Pb2/GenWhisperMsg_pb2.py
+Python marshal code object: <module>
+
+Module names:
+  __doc__
+  google.protobuf
+  descriptor
+  _descriptor
+  descriptor_pool
+  _descriptor_pool
+  runtime_version
+  _runtime_version
+  symbol_database
+  _symbol_database
+  google.protobuf.internal
+  builder
+  _builder
+  ValidateProtobufRuntimeVersion
+  Domain
+  PUBLIC
+  Default
+  _sym_db
+  AddSerializedFile
+  DESCRIPTOR
+  globals
+  _globals
+  BuildMessageAndEnumDescriptors
+  BuildTopDescriptorsAndMessages
+  _USE_C_DESCRIPTORS
+  _loaded_options
+  _serialized_start
+  _serialized_end
+
+================================================================================
+Code object: <module>
+Arguments: ()
+Local variables: 
+Global/name references: __doc__, google.protobuf, descriptor, _descriptor, descriptor_pool, _descriptor_pool, runtime_version, _runtime_version, symbol_database, _symbol_database, google.protobuf.internal, builder, _builder, ValidateProtobufRuntimeVersion, Domain, PUBLIC, Default, _sym_db, AddSerializedFile, DESCRIPTOR, globals, _globals, BuildMessageAndEnumDescriptors, BuildTopDescriptorsAndMessages, _USE_C_DESCRIPTORS, _loaded_options, _serialized_start, _serialized_end
+
+Constants:
+  'Generated protocol buffer code.'
+  ('descriptor',)
+  ('descriptor_pool',)
+  ('runtime_version',)
+  ('symbol_database',)
+  ('builder',)
+  ''
+  'GenWhisperMsg.proto'
+  b'\n\x13GenWhisperMsg.proto"\x85\x06\n\nGenWhisper\x12\x0c\n\x04type\x18\x01 \x01(\x05\x12!\n\x04data\x18\x02 \x01(\x0b2\x13.GenWhisper.Nested2\x1a\xc5\x05\n\x07Nested2\x12\x0b\n\x03uid\x18\x01 \x01(\x04\x12\x0f\n\x07chat_id\x18\x02 \x01(\x04\x12\x11\n\tchat_type\x18\x03 \x01(\x05\x12\x0b\n\x03msg\x18\x04 \x01(\t\x12\x11\n\ttimestamp\x18\x05 \x01(\x03\x12+\n\x06field9\x18\t \x01(\x0b2\x1b.GenWhisper.Nested2.Nested9\x12\x10\n\x08language\x18\n \x01(\t\x12-\n\x07field13\x18\r \x01(\x0b2\x1c.GenWhisper.Nested2.Nested13\x121\n\x0bempty_field\x18\x0e \x01(\x0b2\x1c.GenWhisper.Nested2.Nested14\x12\x11\n\tCelebrity\x18\x10 \x01(\x04\x1a\n\n\x08Nested14\x1a\xff\x01\n\x07Nested9\x12\x10\n\x08Nickname\x18\x01 \x01(\t\x12\x11\n\tavatar_id\x18\x02 \x01(\x03\x12\x11\n\tbanner_id\x18\x03 \x01(\x03\x12\x0c\n\x04rank\x18\x04 \x01(\x05\x12\r\n\x05badge\x18\x05 \x01(\x05\x12\x11\n\tClan_Name\x18\x08 \x01(\t\x12\x0f\n\x07field10\x18\n \x01(\x05\x12\x17\n\x0fglobal_rank_pos\x18\x0b \x01(\x05\x120\n\x07field13\x18\r \x01(\x0b2\x1f.GenWhisper.Nested2.NestedBadge\x120\n\x07field14\x18\x0e \x01(\x0b2\x1f.GenWhisper.Nested2.NestedPrime\x1a\x1c\n\x0bNestedBadge\x12\r\n\x05value\x18\x01 \x01(\x05\x1aH\n\x0bNestedPrime\x12\x11\n\tprime_uid\x18\x01 \x01(\x05\x12\x13\n\x0bprime_level\x18\x02 \x01(\x05\x12\x11\n\tprime_hex\x18\x03 \x01(\t\x1a?\n\x08Nested13\x12\x0b\n\x03url\x18\x01 \x01(\t\x12\x10\n\x08url_type\x18\x02 \x01(\x05\x12\x14\n\x0curl_platform\x18\x03 \x01(\x05b\x06proto3'
+  'GenWhisperMsg_pb2'
+  None
+  '_GENWHISPER'
+  797
+  '_GENWHISPER_NESTED2'
+  360
+  '_GENWHISPER_NESTED2_NESTED14'
+  370
+  373
+  '_GENWHISPER_NESTED2_NESTED9'
+  628
+  630
+  '_GENWHISPER_NESTED2_NESTEDBADGE'
+  658
+  660
+  '_GENWHISPER_NESTED2_NESTEDPRIME'
+  732
+  734
+  '_GENWHISPER_NESTED2_NESTED13'
+
+Disassembly:
+
+  0           RESUME                   0
+
+  6           LOAD_CONST               0 ('Generated protocol buffer code.')
+              STORE_NAME               0 (__doc__)
+
+  7           LOAD_SMALL_INT           0
+              LOAD_CONST               1 (('descriptor',))
+              IMPORT_NAME              1 (google.protobuf)
+              IMPORT_FROM              2 (descriptor)
+              STORE_NAME               3 (_descriptor)
+              POP_TOP
+
+  8           LOAD_SMALL_INT           0
+              LOAD_CONST               2 (('descriptor_pool',))
+              IMPORT_NAME              1 (google.protobuf)
+              IMPORT_FROM              4 (descriptor_pool)
+              STORE_NAME               5 (_descriptor_pool)
+              POP_TOP
+
+  9           LOAD_SMALL_INT           0
+              LOAD_CONST               3 (('runtime_version',))
+              IMPORT_NAME              1 (google.protobuf)
+              IMPORT_FROM              6 (runtime_version)
+              STORE_NAME               7 (_runtime_version)
+              POP_TOP
+
+ 10           LOAD_SMALL_INT           0
+              LOAD_CONST               4 (('symbol_database',))
+              IMPORT_NAME              1 (google.protobuf)
+              IMPORT_FROM              8 (symbol_database)
+              STORE_NAME               9 (_symbol_database)
+              POP_TOP
+
+ 11           LOAD_SMALL_INT           0
+              LOAD_CONST               5 (('builder',))
+              IMPORT_NAME             10 (google.protobuf.internal)
+              IMPORT_FROM             11 (builder)
+              STORE_NAME              12 (_builder)
+              POP_TOP
+
+ 12           LOAD_NAME                7 (_runtime_version)
+              LOAD_ATTR               26 (ValidateProtobufRuntimeVersion)
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (version: 0)
+              CACHE                    0
+              CACHE                    0 (keys_version: 0)
+              CACHE                    0
+              CACHE                    0 (descr: 0)
+              CACHE                    0
+              CACHE                    0
+              CACHE                    0
+              PUSH_NULL
+
+ 13           LOAD_NAME                7 (_runtime_version)
+              LOAD_ATTR               28 (Domain)
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (version: 0)
+              CACHE                    0
+              CACHE                    0 (keys_version: 0)
+              CACHE                    0
+              CACHE                    0 (descr: 0)
+              CACHE                    0
+              CACHE                    0
+              CACHE                    0
+              LOAD_ATTR               30 (PUBLIC)
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (version: 0)
+              CACHE                    0
+              CACHE                    0 (keys_version: 0)
+              CACHE                    0
+              CACHE                    0 (descr: 0)
+              CACHE                    0
+              CACHE                    0
+              CACHE                    0
+
+ 14           LOAD_SMALL_INT           6
+
+ 15           LOAD_SMALL_INT          30
+
+ 16           LOAD_SMALL_INT           0
+
+ 17           LOAD_CONST               6 ('')
+
+ 18           LOAD_CONST               7 ('GenWhisperMsg.proto')
+
+ 12           CALL                     6
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (func_version: 0)
+              CACHE                    0
+              POP_TOP
+
+ 22           LOAD_NAME                9 (_symbol_database)
+              LOAD_ATTR               32 (Default)
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (version: 0)
+              CACHE                    0
+              CACHE                    0 (keys_version: 0)
+              CACHE                    0
+              CACHE                    0 (descr: 0)
+              CACHE                    0
+              CACHE                    0
+              CACHE                    0
+              PUSH_NULL
+              CALL                     0
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (func_version: 0)
+              CACHE                    0
+              STORE_NAME              17 (_sym_db)
+
+ 27           LOAD_NAME                5 (_descriptor_pool)
+              LOAD_ATTR               32 (Default)
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (version: 0)
+              CACHE                    0
+              CACHE                    0 (keys_version: 0)
+              CACHE                    0
+              CACHE                    0 (descr: 0)
+              CACHE                    0
+              CACHE                    0
+              CACHE                    0
+              PUSH_NULL
+              CALL                     0
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (func_version: 0)
+              CACHE                    0
+              LOAD_ATTR               37 (AddSerializedFile + NULL|self)
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (version: 0)
+              CACHE                    0
+              CACHE                    0 (keys_version: 0)
+              CACHE                    0
+              CACHE                    0 (descr: 0)
+              CACHE                    0
+              CACHE                    0
+              CACHE                    0
+              LOAD_CONST               8 (b'\n\x13GenWhisperMsg.proto"\x85\x06\n\nGenWhisper\x12\x0c\n\x04type\x18\x01 \x01(\x05\x12!\n\x04data\x18\x02 \x01(\x0b2\x13.GenWhisper.Nested2\x1a\xc5\x05\n\x07Nested2\x12\x0b\n\x03uid\x18\x01 \x01(\x04\x12\x0f\n\x07chat_id\x18\x02 \x01(\x04\x12\x11\n\tchat_type\x18\x03 \x01(\x05\x12\x0b\n\x03msg\x18\x04 \x01(\t\x12\x11\n\ttimestamp\x18\x05 \x01(\x03\x12+\n\x06field9\x18\t \x01(\x0b2\x1b.GenWhisper.Nested2.Nested9\x12\x10\n\x08language\x18\n \x01(\t\x12-\n\x07field13\x18\r \x01(\x0b2\x1c.GenWhisper.Nested2.Nested13\x121\n\x0bempty_field\x18\x0e \x01(\x0b2\x1c.GenWhisper.Nested2.Nested14\x12\x11\n\tCelebrity\x18\x10 \x01(\x04\x1a\n\n\x08Nested14\x1a\xff\x01\n\x07Nested9\x12\x10\n\x08Nickname\x18\x01 \x01(\t\x12\x11\n\tavatar_id\x18\x02 \x01(\x03\x12\x11\n\tbanner_id\x18\x03 \x01(\x03\x12\x0c\n\x04rank\x18\x04 \x01(\x05\x12\r\n\x05badge\x18\x05 \x01(\x05\x12\x11\n\tClan_Name\x18\x08 \x01(\t\x12\x0f\n\x07field10\x18\n \x01(\x05\x12\x17\n\x0fglobal_rank_pos\x18\x0b \x01(\x05\x120\n\x07field13\x18\r \x01(\x0b2\x1f.GenWhisper.Nested2.NestedBadge\x120\n\x07field14\x18\x0e \x01(\x0b2\x1f.GenWhisper.Nested2.NestedPrime\x1a\x1c\n\x0bNestedBadge\x12\r\n\x05value\x18\x01 \x01(\x05\x1aH\n\x0bNestedPrime\x12\x11\n\tprime_uid\x18\x01 \x01(\x05\x12\x13\n\x0bprime_level\x18\x02 \x01(\x05\x12\x11\n\tprime_hex\x18\x03 \x01(\t\x1a?\n\x08Nested13\x12\x0b\n\x03url\x18\x01 \x01(\t\x12\x10\n\x08url_type\x18\x02 \x01(\x05\x12\x14\n\x0curl_platform\x18\x03 \x01(\x05b\x06proto3')
+              CALL                     1
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (func_version: 0)
+              CACHE                    0
+              STORE_NAME              19 (DESCRIPTOR)
+
+ 29           LOAD_NAME               20 (globals)
+              PUSH_NULL
+              CALL                     0
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (func_version: 0)
+              CACHE                    0
+              STORE_NAME              21 (_globals)
+
+ 30           LOAD_NAME               12 (_builder)
+              LOAD_ATTR               44 (BuildMessageAndEnumDescriptors)
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (version: 0)
+              CACHE                    0
+              CACHE                    0 (keys_version: 0)
+              CACHE                    0
+              CACHE                    0 (descr: 0)
+              CACHE                    0
+              CACHE                    0
+              CACHE                    0
+              PUSH_NULL
+              LOAD_NAME               19 (DESCRIPTOR)
+              LOAD_NAME               21 (_globals)
+              CALL                     2
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (func_version: 0)
+              CACHE                    0
+              POP_TOP
+
+ 31           LOAD_NAME               12 (_builder)
+              LOAD_ATTR               46 (BuildTopDescriptorsAndMessages)
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (version: 0)
+              CACHE                    0
+              CACHE                    0 (keys_version: 0)
+              CACHE                    0
+              CACHE                    0 (descr: 0)
+              CACHE                    0
+              CACHE                    0
+              CACHE                    0
+              PUSH_NULL
+              LOAD_NAME               19 (DESCRIPTOR)
+              LOAD_CONST               9 ('GenWhisperMsg_pb2')
+              LOAD_NAME               21 (_globals)
+              CALL                     3
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (func_version: 0)
+              CACHE                    0
+              POP_TOP
+
+ 32           LOAD_NAME                3 (_descriptor)
+              LOAD_ATTR               48 (_USE_C_DESCRIPTORS)
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (version: 0)
+              CACHE                    0
+              CACHE                    0 (keys_version: 0)
+              CACHE                    0
+              CACHE                    0 (descr: 0)
+              CACHE                    0
+              CACHE                    0
+              CACHE                    0
+              TO_BOOL
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (version: 0)
+              CACHE                    0
+              POP_JUMP_IF_TRUE       206 (to L1)
+              CACHE                    0 (counter: 0)
+              NOT_TAKEN
+
+ 33           LOAD_CONST              10 (None)
+              LOAD_NAME               19 (DESCRIPTOR)
+              STORE_ATTR              25 (_loaded_options)
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (version: 0)
+              CACHE                    0
+              CACHE                    0 (index: 0)
+
+ 34           LOAD_SMALL_INT          24
+              LOAD_NAME               21 (_globals)
+              LOAD_CONST              11 ('_GENWHISPER')
+              BINARY_OP               26 ([])
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (descr: 0)
+              CACHE                    0
+              CACHE                    0
+              CACHE                    0
+              STORE_ATTR              26 (_serialized_start)
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (version: 0)
+              CACHE                    0
+              CACHE                    0 (index: 0)
+
+ 35           LOAD_CONST              12 (797)
+              LOAD_NAME               21 (_globals)
+              LOAD_CONST              11 ('_GENWHISPER')
+              BINARY_OP               26 ([])
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (descr: 0)
+              CACHE                    0
+              CACHE                    0
+              CACHE                    0
+              STORE_ATTR              27 (_serialized_end)
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (version: 0)
+              CACHE                    0
+              CACHE                    0 (index: 0)
+
+ 36           LOAD_SMALL_INT          88
+              LOAD_NAME               21 (_globals)
+              LOAD_CONST              13 ('_GENWHISPER_NESTED2')
+              BINARY_OP               26 ([])
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (descr: 0)
+              CACHE                    0
+              CACHE                    0
+              CACHE                    0
+              STORE_ATTR              26 (_serialized_start)
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (version: 0)
+              CACHE                    0
+              CACHE                    0 (index: 0)
+
+ 37           LOAD_CONST              12 (797)
+              LOAD_NAME               21 (_globals)
+              LOAD_CONST              13 ('_GENWHISPER_NESTED2')
+              BINARY_OP               26 ([])
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (descr: 0)
+              CACHE                    0
+              CACHE                    0
+              CACHE                    0
+              STORE_ATTR              27 (_serialized_end)
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (version: 0)
+              CACHE                    0
+              CACHE                    0 (index: 0)
+
+ 38           LOAD_CONST              14 (360)
+              LOAD_NAME               21 (_globals)
+              LOAD_CONST              15 ('_GENWHISPER_NESTED2_NESTED14')
+              BINARY_OP               26 ([])
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (descr: 0)
+              CACHE                    0
+              CACHE                    0
+              CACHE                    0
+              STORE_ATTR              26 (_serialized_start)
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (version: 0)
+              CACHE                    0
+              CACHE                    0 (index: 0)
+
+ 39           LOAD_CONST              16 (370)
+              LOAD_NAME               21 (_globals)
+              LOAD_CONST              15 ('_GENWHISPER_NESTED2_NESTED14')
+              BINARY_OP               26 ([])
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (descr: 0)
+              CACHE                    0
+              CACHE                    0
+              CACHE                    0
+              STORE_ATTR              27 (_serialized_end)
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (version: 0)
+              CACHE                    0
+              CACHE                    0 (index: 0)
+
+ 40           LOAD_CONST              17 (373)
+              LOAD_NAME               21 (_globals)
+              LOAD_CONST              18 ('_GENWHISPER_NESTED2_NESTED9')
+              BINARY_OP               26 ([])
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (descr: 0)
+              CACHE                    0
+              CACHE                    0
+              CACHE                    0
+              STORE_ATTR              26 (_serialized_start)
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (version: 0)
+              CACHE                    0
+              CACHE                    0 (index: 0)
+
+ 41           LOAD_CONST              19 (628)
+              LOAD_NAME               21 (_globals)
+              LOAD_CONST              18 ('_GENWHISPER_NESTED2_NESTED9')
+              BINARY_OP               26 ([])
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (descr: 0)
+              CACHE                    0
+              CACHE                    0
+              CACHE                    0
+              STORE_ATTR              27 (_serialized_end)
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (version: 0)
+              CACHE                    0
+              CACHE                    0 (index: 0)
+
+ 42           LOAD_CONST              20 (630)
+              LOAD_NAME               21 (_globals)
+              LOAD_CONST              21 ('_GENWHISPER_NESTED2_NESTEDBADGE')
+              BINARY_OP               26 ([])
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (descr: 0)
+              CACHE                    0
+              CACHE                    0
+              CACHE                    0
+              STORE_ATTR              26 (_serialized_start)
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (version: 0)
+              CACHE                    0
+              CACHE                    0 (index: 0)
+
+ 43           LOAD_CONST              22 (658)
+              LOAD_NAME               21 (_globals)
+              LOAD_CONST              21 ('_GENWHISPER_NESTED2_NESTEDBADGE')
+              BINARY_OP               26 ([])
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (descr: 0)
+              CACHE                    0
+              CACHE                    0
+              CACHE                    0
+              STORE_ATTR              27 (_serialized_end)
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (version: 0)
+              CACHE                    0
+              CACHE                    0 (index: 0)
+
+ 44           LOAD_CONST              23 (660)
+              LOAD_NAME               21 (_globals)
+              LOAD_CONST              24 ('_GENWHISPER_NESTED2_NESTEDPRIME')
+              BINARY_OP               26 ([])
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (descr: 0)
+              CACHE                    0
+              CACHE                    0
+              CACHE                    0
+              STORE_ATTR              26 (_serialized_start)
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (version: 0)
+              CACHE                    0
+              CACHE                    0 (index: 0)
+
+ 45           LOAD_CONST              25 (732)
+              LOAD_NAME               21 (_globals)
+              LOAD_CONST              24 ('_GENWHISPER_NESTED2_NESTEDPRIME')
+              BINARY_OP               26 ([])
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (descr: 0)
+              CACHE                    0
+              CACHE                    0
+              CACHE                    0
+              STORE_ATTR              27 (_serialized_end)
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (version: 0)
+              CACHE                    0
+              CACHE                    0 (index: 0)
+
+ 46           LOAD_CONST              26 (734)
+              LOAD_NAME               21 (_globals)
+              LOAD_CONST              27 ('_GENWHISPER_NESTED2_NESTED13')
+              BINARY_OP               26 ([])
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (descr: 0)
+              CACHE                    0
+              CACHE                    0
+              CACHE                    0
+              STORE_ATTR              26 (_serialized_start)
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (version: 0)
+              CACHE                    0
+              CACHE                    0 (index: 0)
+
+ 47           LOAD_CONST              12 (797)
+              LOAD_NAME               21 (_globals)
+              LOAD_CONST              27 ('_GENWHISPER_NESTED2_NESTED13')
+              BINARY_OP               26 ([])
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (descr: 0)
+              CACHE                    0
+              CACHE                    0
+              CACHE                    0
+              STORE_ATTR              27 (_serialized_end)
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (version: 0)
+              CACHE                    0
+              CACHE                    0 (index: 0)
+              LOAD_CONST              10 (None)
+              RETURN_VALUE
+
+ 32   L1:     LOAD_CONST              10 (None)
+              RETURN_VALUE
+

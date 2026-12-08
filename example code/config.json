@@ -1,0 +1,13 @@
+{
+  "accounts": [
+    {
+      "id": "bot1",
+      "name": "Bot Account 1",
+      "bot_uid": "4696965776",
+      "bot_password": "TEAM_8CFPG_G3G6J"
+    }
+  ],
+  "active_account": "bot1",
+  "admin_password": "JIHAD121"
+}
+
